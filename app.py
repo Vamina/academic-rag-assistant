@@ -58,9 +58,10 @@ if prompt := st.chat_input("Ask a question about classes..."):
         with st.chat_message("assistant"):
             with st.spinner("Searching notes..."):
                 response = qa_chain.invoke({"query": prompt})
+
                 answer = response["result"]
 
-                st.markdown(response)
+                st.markdown(answer)
 
                 #show the citation 
                 with st.expander("View sources"):
