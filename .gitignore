@@ -1,11 +1,6 @@
 /.venv
 .env
-/data_step02/
-data_step01/
-data_step03/
 chunks_export.txt
-data_step04_chunks_export.txt
-data_step04_verification/
 venv/
 __pycache__/
 AGENTS.md

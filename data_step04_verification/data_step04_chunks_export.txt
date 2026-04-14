@@ -1,0 +1,4348 @@
+CHROMA DATABASE CHECK
+Database: ./data_step03
+Total chunks: 43
+================================================================================
+
+CHUNK 1/43
+ID: af952999-1318-48ce-9254-8e2a5f035225
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0001.md
+chunk_index: 1
+document: 01_lecture_intro_to_deep_learning
+document_dir: data_step01\01_lecture_intro_to_deep_learning
+page_end: 24
+page_start: 1
+source: data_step00/01_lecture_intro_to_deep_learning.pdf
+title: 01_lecture_intro_to_deep_learning
+
+CONTENT:
+## Introduction to Deep Learning
+
+Machine Learning 2
+
+## Introduction
+
+## 01. Introduction
+
+## What Is Deep Learning?
+
+Subset of machine learning that uses artificial neural networks to mimic the way the human brain processes and learns from data.
+
+It involves training algorithms called neural networks to learn from large amounts of labeled or unlabeled data.
+
+## Where Does Deep Learning Stand in the AI Landscape?
+
+Machine learning is a broader field that encompasses various techniques to enable computers to learn from data and make predictions or decisions without being explicitly programmed .
+
+Deep learning specifically refers to neural networks with multiple layers (hence "deep"), allowing them to learn large amount of data.
+
+## What Types of Tasks Is Deep Learning Used For?
+
+## Computer Vision
+
+Image recognition, object detection, image segmentation, and facial recognition, etc.
+
+## Natural Language Processing (NLP)
+
+## Speech Recognition and Synthesis
+
+Translation, sentiment analysis, named entity recognition, text summarization, etc.
+
+## Generative Models
+
+Speech-to-text transcription, speaker recognition, voice assistants, etc.
+
+## Time Series Analysis
+
+Generative Adversarial Networks (GANs) for generating realistic images and Variational Autoencoders (VAEs) for generating diverse data samples.
+
+Financial forecasting, weather prediction, anomaly detection in sensor data, and speech recognition
+
+## Reinforcement Learning
+
+Game playing, robotics, autonomous vehicle control, and resource management
+
+## Graph Neural Networks
+
+Social networks, biological networks, and recommendation systems
+
+## 02. Fundamentals of Neural Network
+
+## Neurons & Layers
+
+## Activation Functions
+
+A neuron is a fundamental unit within a neural network, inspired by biological neurons in the human brain.
+
+Common activation functions include:
+
+model = Sequential() model.add(Dense(32, input_dim= 364) model.add(Activation('tanh')) model.add(Dense(1)) model.add(Activate('sigmoid'))
+
+## Forward Propagation
+
+## Backpropagation & Gradient Descent
+
+## Learning rate 02. Fundamentals of Neural Network
+
+Too low
+
+A small learning rate necessitates numerous updates before reaching the minimum point."
+
+Right
+
+The optimal learning rate quickly reaches the minimum point.
+
+Too high
+
+Excessive learning rates result in significant updates, potentially causing divergence in behavior.
+
+## Learning rate
+
+With a very high learning rate, the loss might oscillate wildly across epochs, showing erratic behavior with large fluctuations.
+
+A very low learning rate may result in slow convergence, where the loss decreases gradually across epochs.
+
+An appropriately adjusted learning rate typically results in a smooth and steady decrease in loss across epochs, indicating effective convergence towards the optimal solution.
+
+--------------------------------------------------------------------------------
+
+CHUNK 2/43
+ID: 1058ceb8-ee59-4502-90c5-8a31d7227bef
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0002.md
+chunk_index: 2
+document: 01_lecture_intro_to_deep_learning
+document_dir: data_step01\01_lecture_intro_to_deep_learning
+page_end: 35
+page_start: 24
+source: data_step00/01_lecture_intro_to_deep_learning.pdf
+title: 01_lecture_intro_to_deep_learning
+
+CONTENT:
+## Learning rate
+
+With a very high learning rate, the loss might oscillate wildly across epochs, showing erratic behavior with large fluctuations.
+
+A very low learning rate may result in slow convergence, where the loss decreases gradually across epochs.
+
+An appropriately adjusted learning rate typically results in a smooth and steady decrease in loss across epochs, indicating effective convergence towards the optimal solution.
+
+## Optimizers
+
+Optimizers are used to update the parameters (weights and biases) of a neural network during training in order to minimize the loss function and improve the model's performance.
+
+-Stochastic Gradient Descent (SGD)
+
+-RMSProp (Root Mean Square Propagation)
+
+-AdaGrad (Adaptive Gradient Algorithm)
+
+-Adam (Adaptive Moment Estimation)
+
+model = Sequential() model.add(Dense(32, input_dim= 364) model.add(Activation('tanh')) model.add(Dense(1)) model.add(Activate('softmax')) model.compile( loss='binary_crossentropy', optimizer='adam', metrics=['accuracy'] )
+
+## Regularization
+
+Regularization techniques are methods used to prevent overfitting, a phenomenon where a model learns to memorize the training data excessively without generalizing well to unseen data.
+
+Regularization techniques introduce constraints or penalties during the training process to encourage simpler models that generalize better.
+
+## ✓ L2 Regularization (Ridge):
+
+-It adds a penalty term to the loss function that is proportional to the square of the weights.
+
+-It discourages large weights and thus helps in preventing overfitting by penalizing overly complex models.
+
+## ✓ L1 Regularization (Lasso):
+
+-It adds a penalty term to the loss function that is proportional to the absolute value of the weights.
+
+-It encourages sparsity in the weight matrix, leading to some weights being exactly zero and thus feature selection.
+
+## ✓ Elastic Net Regularization:
+
+-It combines both L1 and L2 penalties in the loss function.
+
+## ✓ Early Stopping:
+
+-Training is stopped when the performance of the model on a validation set starts to degrade.
+
+-It prevents the model from overfitting by halting the training process before it starts to memorize the noise in the training data.
+
+## ✓ Dropout:
+
+-Randomly selected neurons are ignored during training with a certain probability.
+
+-It prevents co-adaptation of neurons and encourages the network to learn more robust features.
+
+## ✓ Batch Normalization:
+
+-It normalizes the activations of each layer to have zero mean and unit variance.
+
+-It accelerates training and improves model stability by reducing internal covariate shift.
+
+## Hands-On Session 1/2
+
+## Deep Learning Architectures
+
+CNNs for Images and RNNs for Sequences
+
+--------------------------------------------------------------------------------
+
+CHUNK 3/43
+ID: 52dc5183-9fd9-4a61-8938-e1fee7a42784
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0003.md
+chunk_index: 3
+document: 01_lecture_intro_to_deep_learning
+document_dir: data_step01\01_lecture_intro_to_deep_learning
+page_end: 42
+page_start: 32
+source: data_step00/01_lecture_intro_to_deep_learning.pdf
+title: 01_lecture_intro_to_deep_learning
+
+CONTENT:
+## Hands-On Session 1/2
+
+## Deep Learning Architectures
+
+CNNs for Images and RNNs for Sequences
+
+## Convolutional Neural Networks (CNNs)
+
+Convolutional Neural Networks (CNNs) are a class of deep neural networks primarily used for processing visual data such as images.
+
+Key components of CNNs include:
+
+Convolutional Layers
+
+Pooling Layers
+
+Fully Connected Layers
+
+Convolutional layers are a fundamental building block of CNNs:
+
+Pooling layers are another essential component of CNNs:
+
+| 2 | 2 | 7 | 3 |
+|-----|-----|-----|-----|
+| 9 | 4 | 6 | 1 |
+| 8 | 5 | 2 | 4 |
+| 3 | 1 | 2 | 6 |
+
+Fully connected layers, also known as dense layers, are a type of layer commonly used in neural networks, including convolutional neural networks (CNNs).
+
+CNNs have achieved remarkable success in various computer vision tasks, including image classification, object detection, and image segmentation.
+
+Here are some famous CNN-architectures:
+
+-LeNet-5: One of the earliest and most widely known CNN architectures introduced in 1998 and is primarily used for handwritten and machine-printed character recognition.
+
+-AlexNet: AlexNet competed in the ImageNet Large Scale Visual Recognition Challenge in 2012.
+
+-VGG (VGG16 and VGG19): VGG stands for Visual Geometry Group. It is a standard deep Convolutional Neural Network (CNN) architecture with multiple layers. VGG16 and VGG19 consist of 16 and 19 convolutional layers respectively (2014)
+
+-GoogLeNet (Inception v1): Proposed by researchers at Google, it won the ImageNet Large Scale Visual Recognition Challenge in 2014. It introduced the concept of 'Inception Modules' that allow the network to choose between multiple convolutional filter sizes in each block.
+
+-ResNet (Residual Network) : Proposed by researchers at Microsoft Research in 2015, it introduced the concept of 'Residual Blocks' that include shortcut skip connections to jump over some layers. This allows the training of much deeper neural networks without the problems caused by vanishing/exploding gradients.
+
+Example: VGG-16
+
+## Recurrent Neural Networks (RNNs)
+
+Recurrent Neural Networks (RNNs) are a type of neural network architecture designed to effectively model sequential data by maintaining a form of memory.
+
+Unlike feedforward neural networks, where information flows in one direction from input to output, RNNs have connections that loop back on themselves, allowing them to exhibit temporal dynamics and capture dependencies across time steps.
+
+RNNs are well-suited for tasks involving sequential data:
+
+They can process input sequences of variable length
+
+They can capture long-range dependencies between elements in the sequence.
+
+## Feed-Forward Neural Network
+
+--------------------------------------------------------------------------------
+
+CHUNK 4/43
+ID: ff7c1fa3-d761-436d-b76d-5dd7753b18b9
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0004.md
+chunk_index: 4
+document: 01_lecture_intro_to_deep_learning
+document_dir: data_step01\01_lecture_intro_to_deep_learning
+page_end: 58
+page_start: 43
+source: data_step00/01_lecture_intro_to_deep_learning.pdf
+title: 01_lecture_intro_to_deep_learning
+
+CONTENT:
+## Recurrent Neural Network
+
+RNN cells process sequential data by maintaining a hidden state that captures information from previous time steps. They suffer from the vanishing gradient problem, where gradients diminish rapidly as they propagate back through time during training.
+
+LSTM (Long Short-Term Memory) and GRU (Gated Recurrent Unit) are specialized RNN architectures designed to address this issue and capture long-term dependencies.
+
+## 05. Hands-On Session 2/2
+
+## 05. Conclusion
+
+## Why Deep Learning Now?
+
+Better algorithm & understanding
+
+Computing power (GPUs, TPUs, etc.)
+
+Data with labels
+
+Open source tools and models
+
+## Appendix
+
+## Which Library To Use?
+
+When deciding between Keras, TensorFlow, and PyTorch, it's essential to understand their differences and consider your specific needs.
+
+## Keras
+
+-Excellent for quick prototyping, simple models, and beginners. It's widely used in industry applications.
+
+-User-friendly, concise syntax, good documentation, and seamless integration with TensorFlow.
+
+## ❌ Disadvantages
+
+-Limited flexibility for custom model architectures.
+
+## TensorFlow
+
+-Strong ecosystem
+
+-Official and third-party tools
+
+-Widespread adoption.
+
+-Steeper learning curve
+
+## Pytorch
+
+## Advantages
+
+-Greater flexibility which makes it popular among researchers due to its flexibility and dynamic computation graphs.
+
+-Better suited for custom models
+
+-Strong community support
+
+-Excellent debugging capabilities
+
+-Steeper learning curve for beginners, less industry adoption compared to TensorFlow/Keras.
+
+## Recommended Reading
+
+Deep Learning with Python by François Chollet ( 2021)
+
+Grokking Deep Learning by Andrew W. Trask (2019)
+
+Neural Networks and Deep Learning: A Textbook, by Charu C. Aggarwal (2023)
+
+The Science of Deep Learning by Iddo Drori (2022)
+
+--------------------------------------------------------------------------------
+
+CHUNK 5/43
+ID: dc52db28-f667-4350-88cc-c1078e767a84
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\02_lecture_nlp\chunk_0001.md
+chunk_index: 1
+document: 02_lecture_nlp
+document_dir: data_step01\02_lecture_nlp
+page_end: 34
+page_start: 1
+source: data_step00/02_lecture_nlp.pdf
+title: 02_lecture_nlp
+
+CONTENT:
+## Natural Language Processing
+
+Machine Learning 2
+
+## Introduction
+
+## 01. Introduction
+
+## What is Natural Language Processing (NLP)?
+
+'Natural Language Processing (NLP) is the branch of computer science that involves giving computers the ability to interpret and produce language.'
+
+## What Tasks Is NLP Able To Solve Across Sectors?
+
+Text classification
+
+Sentiment Analysis
+
+Named Entity Recognition (NER)
+
+Machine translation
+
+Text Summarization
+
+Question Answering
+
+Topic modelling
+
+Text Generation
+
+Speech-to-text
+
+Text-to-speech
+
+OCR (Optical Character Recognition)
+
+## ✓ Text classification
+
+Optical Character Recognition (OCR)
+
+## How Does NLP Transform Industries?
+
+## ✓ Enhanced Human-Computer Interaction:
+
+-More natural and intuitive interactions between humans and computers through speech recognition, chatbots, and virtual assistants.
+
+## ✓ Automation of Tasks:
+
+-NLP automates tasks traditionally performed by humans such as transcription services, translation, and content generation.
+
+-Increases efficiency and productivity, allowing human resources to focus on more complex tasks.
+
+## ✓ Insightful Data Analysis & Innovation
+
+-NLP can process and analyze large volumes of unstructured text data from various sources including social media posts, customer reviews, and more.
+
+-Businesses gain valuable insights such as customer sentiment, trending topics, and key themes, informing strategic decisions.
+
+## What Are the Common NLP Libraries?
+
+## NLP Techniques Using Machine Learning
+
+## 02. NLP Techniques Using Machine Learning
+
+## Pipeline Overview
+
+Data Collection
+
+Data Cleaning
+
+Data processing
+
+Machine Learning
+
+Predictions
+
+## Tokenization 02. NLP Techniques Using Machine Learning
+
+-Process of breaking down a text or speech input into smaller units called tokens.
+
+-These tokens are usually words, phrases, or symbols.
+
+-Initial step in text processing and analysis that allows for easier parsing, indexing, and analysis of textual information in various NLP tasks.
+
+## Stemming 02. NLP Techniques Using Machine Learning
+
+-Text normalization technique used to reduce words to their base or root form, called the "stem", by removing affixes like suffixes and prefixes.
+
+-Simplifies text analysis by treating different forms of a word as the same entity.
+
+-Note that stemming may not always produce linguistically correct stems.
+
+## Lemmatization
+
+-Text normalization technique used to reducing words to their base or dictionary form, known as the "lemma".
+
+-Unlike stemming, it takes into account the context of the word and its part of speech to produce linguistically valid lemmas.
+
+-More computationally complex compared to stemming but often yields more accurate results in terms of linguistic correctness.
+
+## Bag-of-Words
+
+## Term Frequency-Inverse Document Frequency(TF-IDF)
+
+--------------------------------------------------------------------------------
+
+CHUNK 6/43
+ID: 81a21143-6e9c-4858-ae26-046b8666766d
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\02_lecture_nlp\chunk_0002.md
+chunk_index: 2
+document: 02_lecture_nlp
+document_dir: data_step01\02_lecture_nlp
+page_end: 54
+page_start: 31
+source: data_step00/02_lecture_nlp.pdf
+title: 02_lecture_nlp
+
+CONTENT:
+## Bag-of-Words
+
+## Term Frequency-Inverse Document Frequency(TF-IDF)
+
+## Classification metrics 02. NLP Techniques Using Machine Learning
+
+## Confusion matrix
+
+| Hours of Study | Hours of Sleep | Exam results | Model Prediction |
+|------------------|------------------|----------------|--------------------|
+| High | Medium | Success | Success |
+| Low | Medium | Success | Fail |
+| High | | | |
+| | Low | Success | Fail |
+| High | Low | Fail | Fail |
+| Very High | Low | Fail | Success |
+
+| | Prediction Success | Prediction Fail |
+|----------------|----------------------|-------------------|
+| Actual Success | TP | FN |
+| Actual Fail | FP | TN |
+
+| Hours of Study | Hours of Sleep | Exam results | Model Prediction | | Prediction Success | Prediction Fail |
+|------------------|------------------|----------------|--------------------|----------------|----------------------|-------------------|
+| High | Medium | Success | Success | | | |
+| Low | Medium | Success | Fail | Actual Success | TP = 1 | FN |
+| High | Low | Success | Fail | | | |
+| High | Low | Fail | Fail | Actual Fail | FP | TN |
+| Very High | Low | Fail | Success | | | |
+
+Confusion matrix
+
+| High | Low | Success | Fail |
+
+|------------------|------------------|----------------|--------------------|----------------|----------------------|-------------------|
+| Low | Medium | Success | Fail | Actual Success | TP = 1 | FN = 2 |
+| High | Low | Fail | Fail | Actual Fail | FP = 1 | TN = 1 |
+
+| Actual Success | TP = 1 | FN = 2 |
+| Actual Fail | FP = 1 | TN = 1 |
+
+## Accuracy:
+
+What is the error rate?
+
+## Precision:
+
+What percentage of actual success is achieved among the predicted successes?
+
+| Prediction Success | Prediction Fail |
+|----------------------|-------------------|
+| TP = 1 | FN = 2 |
+| FP = 1 | TN = 1 |
+
+Recall:
+
+What percentage of predicted success corresponds to the actual successes?
+
+F-Score:
+
+Harmonic mean of precision and recall
+
+ROC Curve
+
+Advanced NLP with Deep Learning
+
+## 04. Advanced NLP with Deep Learning
+
+## What makes deep learning significant in NLP lately?
+
+Capability to learn complex patterns
+
+## ✓ Particularly suited to NLP
+
+-Embedding-driven representation learning
+
+-Proficiency in handling sequential data
+
+## ✓ Scalability and Generalization:
+
+-Large datasets, complex tasks
+
+-Simplified preprocessing with limited manual feature engineering or preprocessing
+
+-Enabling multi-modal NLP
+
+State-of-the-Art Performance
+
+Availability of Pretrained Models
+
+Continual Innovation and Research
+
+## Word embeddings 04. Advanced NLP with Deep Learning
+
+-Dense vector representations of words in a continuous vector space
+
+-Learned from large text corpora using techniques such as Word2Vec, GloVe, or FastText.
+
+-They capture semantic relationships between words, enabling algorithms to understand and process natural language more effectively.
+
+--------------------------------------------------------------------------------
+
+CHUNK 7/43
+ID: 8f66caca-734f-488e-8b69-6e4d9b6f41f2
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\02_lecture_nlp\chunk_0003.md
+chunk_index: 3
+document: 02_lecture_nlp
+document_dir: data_step01\02_lecture_nlp
+page_end: 62
+page_start: 54
+source: data_step00/02_lecture_nlp.pdf
+title: 02_lecture_nlp
+
+CONTENT:
+## Word embeddings 04. Advanced NLP with Deep Learning
+
+-Dense vector representations of words in a continuous vector space
+
+-Learned from large text corpora using techniques such as Word2Vec, GloVe, or FastText.
+
+-They capture semantic relationships between words, enabling algorithms to understand and process natural language more effectively.
+
+## Word embeddings - Word2Vec
+
+-Popular word representation technique used in NLP to learn dense vector representations of words.
+
+-Introduced in 2013 by a team of researchers at Google led by Tomas Mikolov.
+
+-Captures semantic similarity between words, meaning that similar words are represented by similar vectors in the embedding space.
+
+-This property allows Word2Vec embeddings to capture relationships between words such as synonyms, analogies, and word associations.
+
+Word2Vec employs a shallow neural network with either a Continuous Bag-of-Words (CBOW) or Skip-gram architecture.
+
+-CBOW predicts a target word based on its context words
+
+-Skip-gram predicts context words given a target word.
+
+During training, Word2Vec learns word embeddings by optimizing the neural network to predict the context words (or target word) given the input words (or context word).
+
+The embeddings are adjusted iteratively through backpropagation to minimize the prediction error.
+
+## ✅ Advantages
+
+-Computationally efficient and scalable
+
+-Suitable for training on large text corpora.
+
+-Word2Vec can handle millions of words and produce high-quality embeddings even with limited computational resources.
+
+## ❌ Limitations:
+
+-Word2Vec may not capture rare or out-of-vocabulary words effectively, as it relies on the frequency of words in the training data.
+
+-It may also struggle with capturing complex semantic relationships and word senses.
+
+## Similarity Metrics for Vectors
+
+## 1. Cosine Similarity:
+
+Measures the cosine of the angle between two vectors.
+
+## Formula:
+
+Range: [-1, 1], where 1 indicates identical directions, -1 indicates opposite directions, and 0 indicates orthogonality.
+
+## Euclidean Distance :
+
+Measures the straight-line distance between two vectors in Euclidean space.
+
+Range: [0, ∞), with 0 indicating identical vectors.
+
+## 3. Manhattan Distance (L1 distance):
+
+Measures the sum of the absolute differences between corresponding coordinates of two vectors.
+
+Range: [0, ∞).
+
+## 4. Minkowski Distance :
+
+Generalization of both Euclidean distance (when p=2) and Manhattan distance (when p=1).
+
+## Word embeddings - GloVe
+
+-Global Vectors for Word Representation
+
+-Introduced in 2014 by Stanford researchers.
+
+-Developed as an improvement over previous word embedding techniques by leveraging global word-word co-occurrence statistics to capture semantic relationships between words
+
+--------------------------------------------------------------------------------
+
+CHUNK 8/43
+ID: 31b8e164-ec9e-42cc-b51a-3a898d61823a
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\02_lecture_nlp\chunk_0004.md
+chunk_index: 4
+document: 02_lecture_nlp
+document_dir: data_step01\02_lecture_nlp
+page_end: 67
+page_start: 61
+source: data_step00/02_lecture_nlp.pdf
+title: 02_lecture_nlp
+
+CONTENT:
+## 4. Minkowski Distance :
+
+Generalization of both Euclidean distance (when p=2) and Manhattan distance (when p=1).
+
+## Word embeddings - GloVe
+
+-Global Vectors for Word Representation
+
+-Introduced in 2014 by Stanford researchers.
+
+-Developed as an improvement over previous word embedding techniques by leveraging global word-word co-occurrence statistics to capture semantic relationships between words
+
+## Co-occurrence Matrix:
+
+-GloVe learns word embeddings by leveraging global word-word co-occurrence statistics from a large corpus.
+
+-It constructs a global word-word co-occurrence matrix where each entry represents the frequency of co-occurrence of two words within a context window.
+
+-I like studying ML.
+
+-I like NLP.
+
+-I enjoy learning.
+
+| | I | like | enjoy | studying | ML | NLP | learning |
+|----------|-----|--------|---------|------------|------|-------|------------|
+| I | 0 | | | | | | |
+| like | 2 | 0 | | | | | |
+| enjoy | 1 | 0 | 0 | | | | |
+| studying | 0 | 1 | 0 | 0 | | | |
+| ML | 0 | 0 | 0 | 1 | 0 | | |
+| NLP | 0 | 1 | 0 | 0 | 0 | 0 | |
+| learning | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+## Objective Function:
+
+It aims to learn word embeddings such that the dot product of these embeddings reflects the logarithm of the probability of word co-occurrences.
+
+## Training Process:
+
+Uses gradient descent to minimize the difference between predicted and actual co-occurrence probabilities.
+
+Adjusts word embeddings iteratively based on global and local context information.
+
+## Output Embeddings:
+
+Each word is represented by a dense vector in an embedding space.
+
+Words with similar meanings or contexts are closer together in this space.
+
+## Efficiency:
+
+Efficiently captures global word statistics and learns embeddings that encode semantic relationships in large text datasets.
+
+-Pre-trained GloVe embeddings trained on large text corpora, such as Wikipedia or Common Crawl, are available for download and can be readily used in downstream NLP tasks.
+
+-They may not capture local context information as effectively as models like Word2Vec, which consider local word co-occurrences within a small context window.
+
+## Word embeddings - FastText
+
+-Introduced by Facebook AI Research in 2016.
+
+-It was developed to address the limitations of traditional word embedding techniques in handling out-of-vocabulary words and capturing morphological information in languages with rich morphology.
+
+-It extends the Word2Vec model by considering subword information, such as character n-grams, in addition to whole words.
+
+Subword Information:
+
+-It considers subword information (character n-grams) alongside whole words. It enables it to handle out-of-vocabulary words and morphologically rich languages better.
+
+Handling Out-of-Vocabulary Words:
+
+-It can generate embeddings for out-of-vocabulary words by averaging the embeddings of its character n-grams.
+
+Better Representation for Rare Words:
+
+-By incorporating subword embeddings, FastText can represent rare words or words with limited occurrences more effectively compared to Word2Vec or GloVe.
+
+Flexibility in Vector Composition
+
+-It offers flexibility in the choice of n-gram size and the ability to fine-tune embeddings for specific tasks.
+
+Enhanced Semantic Representations
+
+--------------------------------------------------------------------------------
+
+CHUNK 9/43
+ID: d3b6aa6e-ec60-4fe1-95cf-ff1971f4e33e
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\02_lecture_nlp\chunk_0005.md
+chunk_index: 5
+document: 02_lecture_nlp
+document_dir: data_step01\02_lecture_nlp
+page_end: 82
+page_start: 68
+source: data_step00/02_lecture_nlp.pdf
+title: 02_lecture_nlp
+
+CONTENT:
+## Recurrent Neural Networks (RNNs)
+
+Recurrent Neural Networks (RNNs) are a type of neural network architecture designed to effectively model sequential data by maintaining a form of memory.
+
+Unlike feedforward neural networks, where information flows in one direction from input to output, RNNs have connections that loop back on themselves, allowing them to exhibit temporal dynamics and capture dependencies across time steps.
+
+RNNs are well-suited for tasks involving sequential data:
+
+They can process input sequences of variable length
+
+They can capture long-range dependencies between elements in the sequence.
+
+## Feed-Forward Neural Network
+
+## Recurrent Neural Network
+
+onetoone e.g. image
+
+classification onetomany
+
+e.g. image captioning
+
+manytoone e.g. sentiment
+
+analysis
+
+e.g. machine translation
+
+manytomany e.g. video
+
+classification
+
+## ❌ Limitations of traditional RNNs:
+
+-RNNs can suffer from vanishing and exploding gradients, where the gradient becomes either extremely small (vanishing) or excessively large (exploding), impacting the network's ability to learn effectively.
+
+-Due to the sequential nature of RNNs, training can be time-consuming.
+
+-RNNs exhibit short-term memory, causing them to forget information as training progresses, particularly over longer periods.
+
+LSTM and GRU architectures address these issues:
+
+LSTM and GRU architectures address the vanishing gradient problem by incorporating specialized gating mechanisms that regulate the flow of information through the network.
+
+✓ These gates allow the models to selectively remember or forget information over long sequences, mitigating the issue of short-term memory and enabling the capture of long-term dependencies more effectively.
+
+Bidirectional LSTM
+
+## Recommended reading
+
+Speech and Language Processing, by Daniel Jurafsky and James H. Martin (2019)
+
+Deep Learning for Natural Language Processing, by Palash Goyal, Sumit Pandey, and Karan Jain (2018)
+
+Natural Language Processing in Action, by Lane, Howard, and Hapke (2019)
+
+Python Natural Language Processing, by Jalaj Thanaki (2019)
+
+--------------------------------------------------------------------------------
+
+CHUNK 10/43
+ID: 51773fe2-5cfe-4ce0-b81c-8717e04f3443
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\03_lecture_time_series\chunk_0001.md
+chunk_index: 1
+document: 03_lecture_time_series
+document_dir: data_step01\03_lecture_time_series
+page_end: 20
+page_start: 1
+source: data_step00/03_lecture_time_series.pdf
+title: 03_lecture_time_series
+
+CONTENT:
+## Time Series Analysis & Forecasting
+
+Machine Learning 2
+
+Author: Lina Faik
+
+Date: May 2025
+
+## 01. Introduction
+
+## What Is a Time Series?
+
+'A list of numbers relating to a particular activity, which is recorded at regular periods of time and then studied. Time series are typically used to study, for example, sales, orders, income, etc.:'
+
+## What Is Time Series Forecasting?
+
+Process of predicting future values or trends based on historical observations in a time series dataset.
+
+It involves analyzing patterns, trends, and dependencies within the time series data to make predictions about future behavior.
+
+## What Are the Applications of Time Series?
+
+## Demand Forecasting
+
+Retail
+
+Supply Chain Management
+
+Hospitality
+
+Healthcare
+
+Transportation
+
+## Financial Forecasting
+
+Stock Market
+
+Risk Management
+
+Budgeting and Planning
+
+Banking
+
+## Energy Forecasting
+
+Electricity Demand
+
+Renewable Energy
+
+Energy Trading
+
+Energy Consumption
+
+Grid Stability
+
+## E-Commerce Forecasting
+
+Sales Forecasting
+
+Customer Segmentation
+
+Inventory Management
+
+Web Traffic
+
+Marketing Campaign ROI
+
+## Time Series Statistics
+
+## 02. Time Series Statistics
+
+## Time Series Components
+
+## A time series has 4 components:
+
+-Trend: long-term movement or directionality of the time series
+
+-Seasonality: periodic fluctuations or patterns that occur at regular intervals
+
+-Cyclical : fluctuations not of a fixed period like seasonality but occur due to economic or business cycles
+
+-Residual: irregular fluctuations, also known as noise
+
+## Decomposition Models
+
+To disentangle the various components (such as trend, seasonality, and irregular fluctuations) within the data, there are 2 common decomposition models:
+
+-Additive Decomposition
+
+-Multiplicative Decomposition
+
+## Additive Decomposition
+
+-Splits the time series into additive components: trend, seasonality, cyclical, and irregular.
+
+-The observed data is assumed to be the sum of these components.
+
+-Mathematically, it can be represented as Y_t = T_t + S_t + C_t + I_t where Y_t is the observed value at time at time t and T_t, S_T, C_t and I_t are the trend, seasonality, cyclical, and irregular components respectively.
+
+## Multiplicative Decomposition
+
+-Similar to additive decomposition but assumes that the components are multiplicative rather than additive.
+
+-Mathematically, it can be represented as Y_t = T_t * S_t * C_t * I_t
+
+-Often used when the magnitude of the seasonal fluctuations increases or decreases with the level of the series.
+
+The magnitudes of the seasonal and residual values fluctuate with trend.
+
+The magnitudes of the seasonal and residual values are independent of trend.
+
+## Decomposition of additive time series
+
+## Stationarity
+
+A stationary time series is characterized by a consistent underlying system, exhibiting:
+
+-Unchanging mean (no trend)
+
+-Steady variance (no heteroscedasticity)
+
+-Consistent autocorrelation structure
+
+-Absence of periodic elements (no seasonality)
+
+## Constant mean
+
+--------------------------------------------------------------------------------
+
+CHUNK 11/43
+ID: 46b5cd21-686b-48d6-8b85-2e0f9e8e0e08
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\03_lecture_time_series\chunk_0002.md
+chunk_index: 2
+document: 03_lecture_time_series
+document_dir: data_step01\03_lecture_time_series
+page_end: 28
+page_start: 18
+source: data_step00/03_lecture_time_series.pdf
+title: 03_lecture_time_series
+
+CONTENT:
+## Stationarity
+
+A stationary time series is characterized by a consistent underlying system, exhibiting:
+
+-Unchanging mean (no trend)
+
+-Steady variance (no heteroscedasticity)
+
+-Consistent autocorrelation structure
+
+-Absence of periodic elements (no seasonality)
+
+-Stationarity is a fundamental concept in time series analysis.
+
+-It simplifies analysis because it allows for the application of many statistical techniques that assume constant properties.
+
+-Many time series models, such as ARIMA, require stationarity for accurate estimation and forecasting.
+
+-Techniques like differencing can be used to transform non-stationary series into stationary ones.
+
+## Autocorrelation
+
+-Autocorrelation measures the correlation between a time series and a lagged version of itself.
+
+-Positive autocorrelation indicates that consecutive observations tend to have similar values, while negative autocorrelation suggests an inverse relationship.
+
+-Autocorrelation can be assessed using the autocorrelation function (ACF), which displays correlation coefficients at different lags.
+
+## Partial autocorrelation
+
+-The Partial Autocorrelation Function (PACF) measures the correlation between two observations in a time series while accounting for the effect of other observations between them.
+
+-It helps identify the direct relationship between observations at different lags after removing the effects of intermediate observations.
+
+-Like the ACF, the PACF is typically visualized using a plot.
+
+-Autocorrelation is a crucial concept in time series analysis, influencing model selection, forecasting accuracy, and the detection of underlying patterns.
+
+-In a stationary time series, the autocorrelation structure remains consistent across the entire dataset.
+
+-If autocorrelation maintains its constancy throughout the series, a straightforward transformation can effectively eliminate it.
+
+-Such transformation proves valuable for numerous forecasting models.
+
+## Non-Stationarity Detection
+
+Identifying nonstationary time-series data can be achieved through various methods.
+
+-Run-sequence plots
+
+-Summary statistics
+
+-Augmented Dickey-Fuller test
+
+## Augmented Dickey-Fuller test
+
+-Statistical test used to determine the stationarity of a time series.
+
+-It assesses the presence of nonstationarity. The null hypothesis of the test is that the time series has a unit root, implying nonstationarity.
+
+-If the p-value obtained from the test is less than a chosen significance level (e.g., 0.05), the null hypothesis is rejected, suggesting stationarity.
+
+ADF test is commonly used in conjunction with other methods to confirm the stationarity of a time series before proceeding with modeling or analysis.
+
+--------------------------------------------------------------------------------
+
+CHUNK 12/43
+ID: c27e1f84-1088-4826-9de6-5412022cd147
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\03_lecture_time_series\chunk_0003.md
+chunk_index: 3
+document: 03_lecture_time_series
+document_dir: data_step01\03_lecture_time_series
+page_end: 38
+page_start: 29
+source: data_step00/03_lecture_time_series.pdf
+title: 03_lecture_time_series
+
+CONTENT:
+## Non-Stationary Data Transformation
+
+Transforming non-stationary time-series data can be achieved through various methods:
+
+Eliminate trend to achieve a constant mean.
+
+Remove seasonality to eliminate periodic components.
+
+Address heteroscedasticity by applying logarithmic transformations to ensure constant variance.
+
+Use differencing to mitigate autocorrelation and maintain a constant structure.
+
+It's common to apply multiple transformations to a single dataset to achieve stationarity.
+
+## Autoregressive Models (AR)
+
+-Class of time series models that use linear regression to predict future values based on past observations.
+
+-In an AR model, the current value of the time series is a linear combination of its past values and a stochastic error term.
+
+-Mathematically, an AR(p) model can be represented as
+
+where φ_1, …, φ_p are the parameters of the model, and ε_t is white noise.
+
+-The order of an AR model, denoted by p, specifies the number of past observations used to predict the current value.
+
+-The coefficients (φ_1, …, φ_p) are estimated using methods such as least squares estimation or maximum likelihood estimation.
+
+## Example
+
+Suppose we have produced the PACF plot displayed on the right.
+
+-We observe a solitary significant peak at lag 1.
+
+-This indicates that all additional significant peaks in the ACF plot are accounted for by the peak at lag 1.
+
+-Hence, our preference would be to select the AR(1) model.
+
+-AR models are widely used for modeling and forecasting time series data. They are especially useful for short term forecasts.
+
+-They can forecast up to p values.
+
+-They are a fundamental component of more complex time series models like Autoregressive Integrated Moving Average (ARIMA) and Seasonal Autoregressive Integrated Moving Average (SARIMA).
+
+## Moving Average Models (MA)
+
+-A class of time series models used to forecast future values based on past forecast errors.
+
+-In an MA model, the current value of the time series is a linear combination of the error terms from previous time periods. It is presumed that the noise at every point originates from a normal distribution with a mean of 0 and consistent variance.
+
+-Mathematically, an MA(q) model can be represented as:
+
+-Where μ is the mean of the series, θ_1, …, θ_q are the parameters of the model and ε_t, …, ε_(t-q) are the error terms.
+
+-The order of an MA model q specifies the number of previous error terms included.
+
+-The parameters (θ_1, …, θ_q) are estimated using methods such as least squares estimation or maximum likelihood estimation.
+
+-MA models are useful for capturing short-term fluctuations and noise in time series data.
+
+-Estimating MA parameters is more complex compared to AR models due to the unobservability of error terms. Consequently, iterative nonlinear fitting methods must be employed.
+
+-They are often used in conjunction with Autoregressive (AR) models to form more complex models like Autoregressive Moving Average (ARMA) and Autoregressive Integrated Moving Average (ARIMA).
+
+--------------------------------------------------------------------------------
+
+CHUNK 13/43
+ID: fd43560b-5fe3-4147-89bf-3992a67e73e7
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\03_lecture_time_series\chunk_0004.md
+chunk_index: 4
+document: 03_lecture_time_series
+document_dir: data_step01\03_lecture_time_series
+page_end: 43
+page_start: 39
+source: data_step00/03_lecture_time_series.pdf
+title: 03_lecture_time_series
+
+CONTENT:
+## Autoregressive Moving Average (ARMA)
+
+-Combines both autoregressive (AR) and moving average (MA) components to capture both the short-term dependencies among observations and the random fluctuations.
+
+-It is denoted as ARMA(p, q), where 'p' represents the order of the autoregressive component and 'q' represents the order of the moving average component.
+
+where φ_1, …, φ_p are the autoregressive coefficients, θ_1, …, θ_q are the moving average coefficients, and ε_t, …, ε_(t-q) are the error terms.
+
+-Stationarity is a crucial assumption for accurate estimation and forecasting with ARMA models.
+
+-Estimation of ARMA parameters involves methods such as maximum likelihood estimation or least squares estimation.
+
+## Determining the order p of the AR model
+
+-Utilize the partial autocorrelation plot and observe the 95% confidence interval. (This is often automated in contemporary software.)
+
+-Select lag p where the partial autocorrelation becomes statistically insignificant for p+1 and beyond.
+
+## Determining the order q of the MA model
+
+-Refer to the autocorrelation plot and examine the 95% confidence interval. (This functionality is commonly included in modern software.)
+
+-Identify lag q where the autocorrelation becomes statistically insignificant for q+1 and subsequent lags.
+
+## Autoregressive Integrated Moving Average (ARIMA)
+
+-Widely used time series forecasting model that combines 3 components:
+
+-autoregressive (AR)
+
+-differencing (I)
+
+-moving average (MA)
+
+-Suitable for time series data with trends and/or seasonal patterns.
+
+-ARIMA models are denoted as ARIMA(p,d,q), where:
+
+-p represents the order of the autoregressive component.
+
+-d represents the degree of differencing required to make the series stationary.
+
+-q represents the order of the moving average component.
+
+-Estimation of ARIMA parameters involves methods such as maximum likelihood estimation or least squares estimation.
+
+Differencing is a technique used in time series analysis to transform a non-stationary time series into a stationary one by computing the differences between consecutive observations.
+
+-First-order differencing calculates the difference between each observation and its immediate predecessor.
+
+-Higher-order differencing involves applying differencing repeatedly until stationarity is achieved.
+
+## Seasonal Autoregressive Integrated Moving Average (SARIMA)
+
+-SARIMA is an extension of the ARIMA model that incorporates seasonal components.
+
+-Designed to handle time series data with both non-seasonal and seasonal patterns.
+
+-SARIMA models are denoted as SARIMA(p, q, d)(P,D,Q)_s where:
+
+-p, d, q are the non-seasonal AR, differencing, and MA orders, respectively
+
+-P, Q, D are the seasonal AR, differencing, and MA orders, respectively.
+
+-s represents the seasonal period (e.g., 12 for monthly data with yearly seasonality).
+
+-SARIMA models are capable of capturing both short-term and long-term dependencies in the data, along with seasonal fluctuations.
+
+-Estimation of SARIMA parameters involves methods such as maximum likelihood estimation or least squares estimation.
+
+--------------------------------------------------------------------------------
+
+CHUNK 14/43
+ID: 5f6e974b-05c7-481b-8376-58a653c7c3d3
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\03_lecture_time_series\chunk_0005.md
+chunk_index: 5
+document: 03_lecture_time_series
+document_dir: data_step01\03_lecture_time_series
+page_end: 53
+page_start: 44
+source: data_step00/03_lecture_time_series.pdf
+title: 03_lecture_time_series
+
+CONTENT:
+## ARIMA / SARIMA Assumptions
+
+-Stationarity: Statistical properties such as mean, variance, and autocorrelation structure remain constant over time.
+
+-Linearity: The relationships between the variables in the model are assumed to be linear.
+
+-Independence, normality of errors and homoscedasticity: The errors or residuals of the model are assumed to be independent of each other (no correlation) and to follow a normal distribution with a mean of zero and constant variance.
+
+-Absence of seasonal patterns: In SARIMA models, it is assumed that any seasonal patterns in the data have been adequately captured by the seasonal components of the model.
+
+## ARIMA / SARIMA Parameters Selection
+
+## Visual Inspection:
+
+-Examine the time series plot to identify trends, seasonality, and any other patterns.
+
+-Check for stationarity by observing whether the mean and variance appear to be constant over time.
+
+## Autocorrelation and Partial Autocorrelation Analysis:
+
+-Plot the ACF and PACF of the time series.
+
+-Identify significant peaks to determine potential values for p and q.
+
+-Rule of thumb: p + q ≤ 3.
+
+## Grid search and automated model selection:
+
+-Use a grid search approach to evaluate multiple combinations of parameters
+
+-Fit models with different parameter combinations to the data.
+
+-Evaluate the performance of each model and select the best one.
+
+## Hands-On Session 1/2
+
+## ML for Time Series Forecasting
+
+## Machine Learning
+
+Machine learning algorithms can be adapted for time series forecasting:
+
+Feature Engineering: Features can be engineered from the time series data, such as lagged features, rolling window statistics, and date-time features (like hour of the day, day of the week).
+
+Model Training: The prepared data is used to train the machine learning model.
+
+Prediction: The trained model can then be used to make predictions on unseen data. The model uses the learned relationship between the features and the target variable to forecast future values.
+
+Evaluation: The model's performance is evaluated using appropriate metrics like Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), etc.
+
+Model Tuning: Hyperparameters of the model can be tuned to improve the model's performance.
+
+## 1. Feature engineering:
+
+This step convert the time series forecasting challenge into a supervised learning problem. the time series data is transformed into a tabular structure.
+
+-Lag features
+
+-Rolling window statistics
+
+-Time-based features
+
+-Exogenous variables
+
+--------------------------------------------------------------------------------
+
+CHUNK 15/43
+ID: b4195104-076d-4191-b8dd-0cb3de143756
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\03_lecture_time_series\chunk_0006.md
+chunk_index: 6
+document: 03_lecture_time_series
+document_dir: data_step01\03_lecture_time_series
+page_end: 70
+page_start: 53
+source: data_step00/03_lecture_time_series.pdf
+title: 03_lecture_time_series
+
+CONTENT:
+## 04. ML for Time Series Forecasting Machine Learning
+
+## 1. Feature engineering:
+
+This step convert the time series forecasting challenge into a supervised learning problem. the time series data is transformed into a tabular structure.
+
+-Lag features
+
+-Rolling window statistics
+
+-Time-based features
+
+-Exogenous variables
+
+## -Lag features:
+
+Create lag features by including past observations of the target variable as input features.
+
+| Date | X |
+|--------|-----|
+| d_4 | X_4 |
+| d_5 | X_5 |
+| d_6 | X_6 |
+
+| target | lag_m-1 | lag_m-2 | lag_m-3 |
+|----------|-----------|-----------|-----------|
+| X_4 | X_3 | X_2 | X_1 |
+| X_5 | X_4 | X_3 | X_2 |
+| X_6 | X_5 | X_4 | X_3 |
+
+Compute rolling window statistics such as mean, median, standard deviation, minimum, and maximum over a fixed window size.
+
+| target | X_mean_ y-1 | X_mean_ y-2 |
+|----------|---------------|---------------|
+| X_4 | | |
+| X_5 | | |
+| X_6 | | |
+
+Include time-related features such as day of week, month, season, hour of day, or any other relevant time-related information.
+
+## -Exogenous variables:
+
+-Incorporate exogenous variables or external factors that may influence the target variable.
+
+-Exogenous variables could include economic indicators, weather data, holidays, events, or any other relevant external factors.
+
+Prediction: The trained model can then be used to make predictions on unseen data. The model uses the learned relationship between the features and the target variable to forecast future values.
+
+Evaluation: The model's performance is evaluated using appropriate metrics like Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), etc.
+
+## Feed-Forward Neural Network
+
+## Recap - Recurrent Neural Networks (RNNs)
+
+Recurrent Neural Networks (RNNs) are a type of neural network architecture designed to effectively model sequential data by maintaining a form of memory.
+
+Unlike feedforward neural networks, where information flows in one direction from input to output, RNNs have connections that loop back on themselves, allowing them to exhibit temporal dynamics and capture dependencies across time steps.
+
+RNNs are well-suited for tasks involving sequential data:
+
+They can process input sequences of variable length
+
+They can capture long-range dependencies between elements in the sequence.
+
+## Recurrent Neural Network
+
+e.g. image classification
+
+e.g. image captioning
+
+e.g. sentiment analysis
+
+e.g. machine translation
+
+e.g. video classification
+
+## Multi-step forecasts
+
+--------------------------------------------------------------------------------
+
+CHUNK 16/43
+ID: 17fd7d94-1be9-4e74-8552-6c8553dfce60
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\03_lecture_time_series\chunk_0007.md
+chunk_index: 7
+document: 03_lecture_time_series
+document_dir: data_step01\03_lecture_time_series
+page_end: 81
+page_start: 59
+source: data_step00/03_lecture_time_series.pdf
+title: 03_lecture_time_series
+
+CONTENT:
+## Recurrent Neural Network
+
+e.g. image classification
+
+e.g. image captioning
+
+e.g. sentiment analysis
+
+e.g. machine translation
+
+e.g. video classification
+
+## Multi-step forecasts
+
+## ❌ Limitations of traditional RNNs:
+
+-Vanishing or exploding gradients especially with long sequences.
+
+-Short-term memory: Standard RNN architectures have difficulty retaining information over long sequences, limiting their ability to capture long-term dependencies.
+
+-Difficulty in capturing seasonality: RNNs may struggle to capture complex seasonal patterns present in time series data, especially if the seasonal cycles are irregular or have varying lengths.
+
+-Training time: Computationally expensive and time-consuming, particularly with large datasets or complex architectures, making them less practical for real-time applications.
+
+-Risk of overfitting
+
+-Hyperparameter optimization: RNN require fine-tuning hyperparameters such as learning rate, batch size, and network architecture, which can be challenging and time-intensive.
+
+LSTM and GRU architectures address these issues:
+
+LSTM and GRU architectures address the vanishing gradient problem by incorporating specialized gating mechanisms that regulate the flow of information through the network.
+
+These gates allow the models to selectively remember or forget information over long sequences, mitigating the issue of short-term memory and enabling the capture of long-term dependencies more effectively.
+
+## Recommended reading
+
+-Forecasting: Principles and Practice, by Rob J Hyndman and George Athanasopoulos
+
+-Introduction to Time Series Analysis and Forecasting, by Douglas C. Montgomery, Cheryl L. Jennings, and Murat Kulahci
+
+-Time Series Analysis: Forecasting and Control, by George E. P. Box, Gwilym M. Jenkins, and Gregory C. Reinsel
+
+-Practical Time Series Forecasting: A Hands-On Guide, by Galit Shmueli, Kenneth C. Lichtendahl Jr., and Peter C. Bruce
+
+-Python for Time Series Data Analysis, by Aileen Nielsen
+
+--------------------------------------------------------------------------------
+
+CHUNK 17/43
+ID: f99357ac-d78a-4618-b6fa-52c0a8aef338
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0001.md
+chunk_index: 1
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 15
+page_start: 1
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## ML Interpretability & Explainability
+
+## 01. Introduction
+
+## What is Model Interpretability?
+
+Let's say you have a machine learning model that predicts whether a loan application should be approved or rejected based on various factors such as income, and employment status, etc.
+
+-How did the model use these factors to make its predictions ?
+
+-For example, does the model prioritize credit score over income when making decisions?
+
+-What is the significance of each factor in the decision-making process?
+
+-For instance, does a higher income always lead to a higher likelihood of loan approval?
+
+Model interpretability refers to the degree to which a human can understand and explain the predictions made by a machine learning model, as well as the factors that influenced those predictions.
+
+It involves understanding the inner workings of the model:
+
+-the relationships between input features and output predictions
+
+-the significance of individual features, and
+
+-the overall decision-making process.
+
+## What is Model Explainability?
+
+A loan applicant receives a rejection from the loan approval model and wants to understand why their application was denied.
+
+-Model explainability techniques can provide a personalized explanation by highlighting specific factors in the applicant's profile.
+
+-For instance, the explanation could point out that while the applicant has a decent income, their credit score is below the threshold set.
+
+-Beyond just explaining the decision, model explainability offers actionable insights for applicants to improve their chances of approval.
+
+Model explainability is the process of providing understandable explanations or justifications for the predictions made by a machine learning model.
+
+It focuses on explaining why a particular prediction was made, typically in a human-understandable format, such as natural language or visual representations.
+
+Model explainability helps users, stakeholders, or end-users understand the rationale behind the model's predictions, which can be crucial for building trust, debugging, or improving its performance.
+
+## Why Are the Interpretability and Explicability of Models Essential?
+
+-Trust and Accountability
+
+-Bias Detection and Mitigation
+
+-Accountability and Fairness
+
+-Compliance and Regulation
+
+-Insight Generation
+
+Examples of polemics: ProPublica's COMPAS Scandal, Automated Mortgage Approval Scandal, Facebook's News Feed Algorithm, Automated Hiring Systems, etc.
+
+## Where Are Model Interpretability and Explainability Crucial?
+
+Healthcare
+
+Diagnostic Systems
+
+Drug Discovery
+
+Risk Assessment
+
+Fraud Detection
+
+Self-Driving Cars
+
+Robotics
+
+Sales Forecasting
+
+Chatbots and Virtual Assistants
+
+Finance
+
+Autonomous Systems
+
+Customer Service and Personalization
+
+## What Are the Challenges?
+
+-Complexity of Models
+
+-Black-Box Nature
+
+-Trade-off with Performance
+
+-Context Dependence
+
+-Dynamic Data and Models
+
+## What Ethical Aspects and Pitfalls To Consider?
+
+-Bias and Fairness
+
+-Privacy Concerns
+
+-Transparency and Accountability
+
+-Misinterpretation and Misuse
+
+-Regulatory Compliance
+
+## 02. Fundamental Techniques
+
+## Model Interpretability
+
+--------------------------------------------------------------------------------
+
+CHUNK 18/43
+ID: 4b57fb98-3d11-4ff1-af93-6c8281444a64
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0002.md
+chunk_index: 2
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 22
+page_start: 12
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## What Are the Challenges?
+
+-Complexity of Models
+
+-Black-Box Nature
+
+-Trade-off with Performance
+
+-Context Dependence
+
+-Dynamic Data and Models
+
+## What Ethical Aspects and Pitfalls To Consider?
+
+-Bias and Fairness
+
+-Privacy Concerns
+
+-Transparency and Accountability
+
+-Misinterpretation and Misuse
+
+-Regulatory Compliance
+
+## Fundamental Techniques
+
+## Model Interpretability
+
+## Intrinsic analysis
+
+Some model internal workings are easily understandable and interpretable by humans. These models are inherently transparent, making it straightforward to understand how they make predictions or classifications.
+
+-Linear models
+
+-Sparse models (Lasso / Ridge)
+
+-Decision trees
+
+## Intrinsic analysis - Linear models
+
+-Linear regression (regression tasks) and logistic regression (classification tasks) models are inherently interpretable.
+
+-They make predictions by computing a weighted sum of input features, where each feature's weight represents its contribution to the output.
+
+-The coefficients in these models directly indicate the importance and direction of each feature's influence on the prediction.
+
+## Intrinsic analysis - Sparse models (Lasso / Ridge)
+
+-Sparse models encourage sparsity in the model's parameters, leading to a smaller subset of features that have non-zero weights.
+
+-Techniques like L1 regularization (Lasso) or L2 regularization (Ridge) penalize the absolute value of the model's weights, promoting feature selection.
+
+-They simplify interpretation by focusing on a subset of relevant features.
+
+## Intrinsic analysis - Decision trees
+
+-They recursively partition the feature space into binary decisions based on feature thresholds.
+
+-Each node in the tree represents a decision based on a feature, and each branch corresponds to a possible outcome.
+
+-The tree structure provides a clear and intuitive representation of the decision-making process.
+
+-Decision tree ensembles, such as Random Forests and Gradient Boosted Trees, are also intrinsically interpretable models.
+
+-While each individual decision tree in the ensemble is interpretable on its own, the ensemble combines multiple trees to form a stronger, more robust model.
+
+-It retains interpretability by aggregating the predictions of individual trees and providing insights into the collective decision-making process.
+
+## Model-Specific Techniques vs. Model-Agnostic Techniques
+
+## Model-Specific Techniques
+
+-Techniques are tailored to a particular type of machine learning model or architecture.
+
+-They leverage knowledge of the internal workings and assumptions of the model to provide insights into its decision-making process.
+
+Examples: Decision trees, linear models, rule-based models, etc.
+
+## Model-Agnostic Techniques
+
+-Techniques applicable to any machine learning model, regardless of its underlying architecture or complexity.
+
+-They do not rely on knowledge of the internal workings of the model.
+
+-Instead, they focus on understanding the model's behavior based solely on its input-output relationship.
+
+Examples: LIME and SHAP (explained in the next slides).
+
+--------------------------------------------------------------------------------
+
+CHUNK 19/43
+ID: 9d32f47d-d3c3-4081-8820-1b7417c70a2a
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0003.md
+chunk_index: 3
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 30
+page_start: 22
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## Model-Agnostic Techniques
+
+-Techniques applicable to any machine learning model, regardless of its underlying architecture or complexity.
+
+-They do not rely on knowledge of the internal workings of the model.
+
+-Instead, they focus on understanding the model's behavior based solely on its input-output relationship.
+
+Examples: LIME and SHAP (explained in the next slides).
+
+## Surrogate models
+
+Suppose you have a complex black-box model, with a complex black-box model, such as a deep neural network or gradient boosting machine, known for high predictive accuracy but lacking interpretability.
+
+-Construct a surrogate model using simpler, interpretable techniques like decision trees, linear models, or rule-based models. Train the surrogate model using predictions from the complex black-box model as the target variable, leveraging the same input features.
+
+-Analyze the internal workings of the surrogate model to understand the relationships between input features and predictions.
+
+-Validate the surrogate model's performance by comparing its predictions to the original model's predictions on a separate validation dataset. Ensure that the surrogate model accurately captures the behavior of the original model.
+
+## Feature importance methods
+
+Techniques to assess the contribution or importance of input features in making predictions or classifications in machine learning models. These methods help identify which features have the most significant influence on the model's output.
+
+-Permutation importance
+
+-Mean decrease impurity
+
+-Partial dependence plots (PDP)
+
+-SHAP values (SHapley Additive exPlanations)
+
+## Feature importance methods - Permutation importance
+
+-It measures the decrease in a model's performance (e.g., accuracy, R-squared) when the values of a feature are randomly shuffled.
+
+-By observing how shuffling the feature impacts model performance, permutation importance quantifies the feature's importance relative to others. Features with larger decreases in performance after permutation are considered more important.
+
+-Model-agnostic techniques and thus can be applied to any fitted estimator. It can also be calculated multiple times with different permutations of the feature, further providing a measure of the variance in the estimated feature importances for the specific trained model.
+
+## Feature importance methods - Mean decrease impurity (MDI)
+
+-MDI is commonly used in tree-based ensemble models such as Random Forests and Gradient Boosting Machines.
+
+-It measures the decrease in impurity (e.g., Gini impurity) in decision nodes when splitting on a particular feature.
+
+-Features that lead to the largest decrease in impurity across all decision nodes are deemed more important.
+
+--------------------------------------------------------------------------------
+
+CHUNK 20/43
+ID: 43a93a71-443d-4a6c-8f84-15ff393fb59c
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0004.md
+chunk_index: 4
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 38
+page_start: 30
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## Feature importance methods - Mean decrease impurity (MDI)
+
+-MDI is commonly used in tree-based ensemble models such as Random Forests and Gradient Boosting Machines.
+
+-It measures the decrease in impurity (e.g., Gini impurity) in decision nodes when splitting on a particular feature.
+
+-Features that lead to the largest decrease in impurity across all decision nodes are deemed more important.
+
+## Feature importance methods - Partial dependence plots (PDP)
+
+-PDP illustrate the relationship between a feature and the predicted outcome while holding other features constant. They show the average effect of varying a single feature across its entire range on the model's predictions.
+
+-Agnostic method that provides insights into how changes in a specific feature influence the model's predictions, allowing for interpretation of the model's behavior.
+
+-PDPs are commonly visualized as line plots or heatmaps, where the x-axis represents the range of values for the feature of interest, and the y-axis represents the predicted outcome.
+
+## Feature importance methods - SHAP Values
+
+-Introduced by Lloyd Shapley in 1953 as a solution concept in cooperative game theory. They aim to fairly distribute the surplus generated by cooperation among players in a coalition.
+
+-Shapley values quantify the marginal contribution of each player to the total surplus generated by a coalition. They measure how much each player adds to the overall cooperation when joining different subsets of players.
+
+-They consider all possible permutations of players forming coalitions and calculate the average marginal contribution of each player across these permutations. This ensures fairness by accounting for every player's contribution in different cooperative scenarios.
+
+-In ML, Shapley values are adapted to measure the contribution of each feature to a model's prediction. They allocate credit to each feature based on its marginal impact on the prediction when considering all possible subsets of features.
+
+-It's a model agnostic technique that can be applied for:
+
+-Model interpretability
+
+-Local explanations
+
+-SHAP values can be visualized in various ways, such as summary plots, force plots, and dependence plots.
+
+## Advantages
+
+-Model-agnostic, meaning it can be applied to any ML model.
+
+-It offers interpretable explanations not only for individual predictions but also for the overall behavior of the model.
+
+-Visualizations of SHAP values, such as summary plots, force plots, and dependence plots, provide intuitive insights into how individual features influence model predictions.
+
+## ❌ Limitations:
+
+-Can be computationally expensive to compute, especially for large datasets and complex models.
+
+-Like any interpretation technique, the effectiveness of SHAP values depends on the quality and representativeness of the data and the model's performance.
+
+## Model Explainability
+
+## Common model explainability techniques:
+
+-Sensitivity Analysis:
+
+-Counterfactual Explanations
+
+-LIME (Local Interpretable Model-agnostic Explanations)
+
+-SHAP (SHapley Additive exPlanations)
+
+--------------------------------------------------------------------------------
+
+CHUNK 21/43
+ID: de9669ad-8083-42e6-a9e9-b36fa54454bf
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0005.md
+chunk_index: 5
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 49
+page_start: 38
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## Model Explainability
+
+## Common model explainability techniques:
+
+-Sensitivity Analysis:
+
+-Counterfactual Explanations
+
+-LIME (Local Interpretable Model-agnostic Explanations)
+
+-SHAP (SHapley Additive exPlanations)
+
+## SHAP (SHapley Additive exPlanations)
+
+-Provides local explanations by quantifying the contribution of each feature to a prediction using Shapley values, offering insights into how each feature influences the prediction for a specific instance.
+
+## LIME (Local Interpretable Model-agnostic Explanations):
+
+-Model-agnostic explanation technique designed to provide local, interpretable explanations for individual predictions of machine learning models, particularly complex, black-box models.
+
+-It works by approximating the complex model's behavior with a simpler, interpretable model around the instance of interest.
+
+-Local explanations: It focuses on generating local explanations for individual predictions rather than explaining the entire model's behavior.
+
+-Perturbation and sampling: it perturbs the input data around the instance of interest by creating slightly modified versions of the instance. It then samples from this perturbed dataset to generate a subset of instances.
+
+-Model fitting: For each sampled instance, LIME observes how the model's predictions change compared to the original prediction. It fits a simpler, interpretable model to these perturbed instances, weighting them based on their similarity to the instance of interest.
+
+-Local Interpretation: The fitted interpretable model serves as a local approximation of the complex model's behavior around the instance of interest. It provides insights into which features are most influential and how changes in these features affect the prediction.
+
+Intercept0.3625304713701771 Prediction_1ocal [0.38617485] Right: 0.41
+
+## Prediction probabilities
+
+died
+
+| gender | 1.00 |
+|----------|--------|
+| class | 0 |
+| embarked | 1 |
+| fare | 25 |
+| sibsp | 0 |
+| age | 47 |
+| parch | 0 |
+
+-It provides local, interpretable explanations that help users understand why a particular prediction was made.
+
+-Simple and transparent.
+
+-Its explanations may vary depending on the choice of sampling and perturbation techniques, potentially leading to inconsistent results.
+
+-It relies on the assumption that the local behavior of the complex model can be accurately captured by a simpler, interpretable model.
+
+-Its explanations may not fully capture the nuances of the complex model, especially in cases where interactions between features are essential.
+
+## Hands-On Session 1/2
+
+Advanced Approaches
+
+--------------------------------------------------------------------------------
+
+CHUNK 22/43
+ID: 0d9b2907-e212-4ee3-969e-d83629a0777c
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0006.md
+chunk_index: 6
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 54
+page_start: 46
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## 03. Hands-On Session 1/2
+
+## 04. Advanced Approaches
+
+## DeepLift
+
+Method for understanding the contribution of each feature to the output of a deep learning model. It aims to identify which features are most responsible for a particular prediction.
+
+-DeepLIFT works by computing the difference between the activation of each neuron and its reference activation value (typically the average activation of the neuron across a dataset). This difference, known as the "contribution score," quantifies the impact of each feature on the neuron's activation.
+
+-It uses a layer-wise propagation scheme to distribute the contribution scores backward through the network from the output layer to the input layer. This allows to attribute the model's predictions to specific input features.
+
+-It handles non-linearities in the network by distributing the contribution scores proportionally based on the gradients of the activation function.
+
+## DeepExplainer
+
+Model-agnostic method for explaining the predictions of deep learning models. It extends the SHAP framework to deep neural networks, allowing users to gain insights into the contribution of each feature to the model's predictions. It's an enhanced version of the DeepLIFT algorithm.
+
+-DeepExplainer computes SHAP values for each feature (e.g., pixel in an image) or neuron in the network by perturbing the input instance and observing how the model's predictions change.
+
+-By comparing the model's predictions for the original instance and the perturbed instances, DeepExplainer quantifies the contribution of each feature or neuron to the prediction.
+
+Model-agnostic method for explaining the predictions of deep learning models. It extends the SHAP framework to deep neural networks, allowing users to gain insights into the contribution of each feature to the model's predictions. It's an enhanced version of the DeepLIFT algorithm.
+
+-It takes as inputs a model and a set of background datasets. The background image provides a baseline or reference point against which the model's predictions are compared.
+
+-It computes SHAP values by perturbing the input data around the background image. By comparing the predictions for the perturbed instances to the predictions for the background image, it quantifies the contribution of each feature to the model's output.
+
+-SHAP values allow users to interpret the model's predictions by attributing them to specific features. Positive SHAP values indicate features that contribute positively to the prediction, while negative values indicate features that contribute negatively.
+
+--------------------------------------------------------------------------------
+
+CHUNK 23/43
+ID: ce74f194-9ead-442e-8ab8-b0261c42c8f0
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0007.md
+chunk_index: 7
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 61
+page_start: 55
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## Activation Layer Visualization
+
+Neural networks consist of layers, each of which performs certain operations on the input data. When data passes data through a neural network, the input undergoes transformations at each layer, and activations represent the output of these transformations.
+
+Extracting activations can be useful for various purposes, including:
+
+-Understanding feature importance
+
+-Visualizing learned representations
+
+-Identifying biases or artifacts
+
+-Explaining predictions:
+
+Shading/shadow detectors emerge in Sun-CNN: Test images and the corresponding activation maps of certain units in conv3 and conv4 layers of Sun-CNN. Despite being trained on image-level label (the relative sun position), our Sun-CNN automatically learns to fire on shadings (conv3) and shadows (conv4). Source
+
+## Occlusion Sensitivity
+
+Occlusion sensitivity involves systematically occluding or masking parts of the input data and observing the impact on the model's predictions.
+
+By measuring how predictions change when certain input regions are obscured, occlusion sensitivity can reveal which parts of the input are crucial for the model's decision-making.
+
+## Two benefits:
+
+-Interpretation of model decisions: It helps localize the regions of the input data that the model relies on for making predictions, providing insights into where the model focuses its attention.
+
+-Examination of robustness: It can also assess the robustness of the model by evaluating how predictions change in response to variations in input regions, highlighting areas where the model may be sensitive or insensitive to perturbations.
+
+## Gradient-weighted Class Activation Mapping (GradCAM)
+
+Technique for visualizing which parts of an input image contribute most to the prediction of a specific class by a convolutional neural network (CNN).
+
+-It works by computing the gradients of the target class score with respect to the feature maps of the last convolutional layer of the CNN.
+
+-It generates a heatmap that highlights the regions in the input image that are most relevant for the model's prediction of the target class.
+
+GradCAM offers insights into where the model directs its attention within the input image, facilitating the interpretation and verification of model behavior.
+
+(a)Label:Absent
+
+Prediction:Absent
+
+Likelihood:0.98 Grad-CAM
+
+(b)Label:Present Prediction:PresentLikelihood:0.62
+
+(c)Label:EquivocalPrediction:EquivocalLikelihood:0.87
+
+(d)Label:Absent
+
+(e)Label:Present
+
+Prediction:Present
+
+(f)Label:Equivocal
+
+Likelihood:0.83
+
+Likelihood:0.98
+
+Prediction:Equivocal
+
+Likelihood:0.68
+
+--------------------------------------------------------------------------------
+
+CHUNK 24/43
+ID: f3a549f6-8fab-44db-98b5-d116c804ba89
+METADATA:
+auteur du cours: Lina Faik
+chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0008.md
+chunk_index: 8
+document: 04_lecture_ml_interpretability_explainability
+document_dir: data_step01\04_lecture_ml_interpretability_explainability
+page_end: 72
+page_start: 62
+source: data_step00/04_lecture_ml_interpretability_explainability.pdf
+title: 04_lecture_ml_interpretability_explainability
+
+CONTENT:
+## SmoothGrad
+
+SmoothGrad is an enhanced version of the GradCAM technique, designed to mitigate noise in the resultant heatmaps and offer more dependable interpretations of model predictions.
+
+-It generates multiple perturbed versions of the input image by adding random noise or perturbations.
+
+-For each perturbed image, it computes the gradient-weighted class activation map (similar to GradCAM).
+
+-The resulting activation maps from all perturbed images are averaged to produce a smooth and stable visualization of the important regions in the input image.
+
+This approach stabilizes the heatmaps, yielding smoother and more reliable visualizations of critical image regions, thus facilitating a clearer understanding of the input features influencing the model's predictions.
+
+## Appendix
+
+## Recommended reading
+
+Interpretable Machine Learning: A Guide for Making Black Box Models Explainable, Christoph Molnar (2019)
+
+Explainable AI: Interpreting, Explaining and Visualizing Deep Learning, Sergul Aydore and Adam Kosiorek (2020)
+
+Interpretable Models in NLP, Yoav Goldberg and Omer Levy (2019)
+
+The Ethical Algorithm: The Science of Socially Aware Algorithm Design, Michael Kearns and Aaron Roth (2019)
+
+Building Machine Learning Powered Applications: Going from Idea to Product, Emmanuel Ameisen (2018)
+
+--------------------------------------------------------------------------------
+
+CHUNK 25/43
+ID: 860d4df3-bf21-4f8c-a1fc-ddb19d2192d5
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_1\chunk_0001.md
+chunk_index: 1
+document: Cours_1
+document_dir: data_step01\Cours_1
+page_end: 22
+page_start: 1
+source: data_step00/Cours_1.pdf
+title: Cours_1
+
+CONTENT:
+## Machine Learning
+
+Alexis BOGROFF
+
+alexis.bogroff.prof@gmail.com
+
+## Session 1
+
+Introduction
+
+Vue d'ensemble des cas d'usage
+
+ML standard
+
+Deep Learning
+
+Categories
+
+Méthodes
+
+Sorbonne Data Analytics
+
+1. Introduction
+
+## Introduction
+
+Présentation objectifs
+
+Syllabus ensemble sessions
+
+Présentation enseignant
+
+## Objectifs
+
+Culture ML & Deep Learning
+
+Compréhension catégories & cas d'usage
+
+Maîtrise théorique concepts fondamentaux
+
+Connaissance méthodologie modélisation
+
+Capacité implémentation Python
+
+Capacité évaluation et amélioration des performances
+
+Connaissances risques et limites
+
+## Syllabus
+
+Présentation du syllabus ML 1 de l'ensemble du cours cf. Machine Learning > syllabus_sda_ml.pdf
+
+## Enseignant
+
+## Alexis BOGROFF
+
+Linkedin
+
+Enseignement depuis 6 ans
+
+Matières : Python, Data Analyse, Machine Learning
+
+Ecoles : Sorbonne, ESILV, OpenClassrooms, Dauphine
+
+Exp. pro.: Finance société de gestion, recherche H2020
+
+2. Vue d'ensemble des cas d'usage
+
+## Machine Learning (ML) standard
+
+Régression: prédiction prix maison
+
+Classification: prédiction spam / non-spam
+
+Clustering: regroupement clients
+
+Ressource: Scikit-Learn
+
+## Deep Learning (DL)
+
+Recommandation: Google Ads, Leroy Merlin
+
+Vision: OCR (texte), reconnaissance objets
+
+NLP: topic modeling, Chatbots (LLMs)
+
+RL: Reinforcement Learning
+
+## · Ressources:
+
+PapersWithCode
+
+HugginFace
+
+3. Explication catégories / techniques
+
+## AI, ML, DL, Maths
+
+## Régression
+
+## Régression linéaire >
+
+| Surface (X) | Prix (Y) |
+|---------------|------------|
+| 20 m2 | 200.000 € |
+| 40 m2 | 400.000 € |
+| 60 m2 | 600.000 € |
+
+## Régression polynomiale >
+
+| 20 m2 | 350.000 € |
+| 40 m2 | 410.000 € |
+| 60 m2 | 460.000 € |
+
+## Classification
+
+## Régression logistique >
+
+Prix surévalués au-dessus, sous-évalués en dessous
+
+Comment expliquer ce constat ? Nécessite des données supplémentaires : "qualité du logement" ( 𝑋2 )
+
+## SimulatedHousePriceswithClassification(OverpricedvsUnderpriced)
+
+Classification visualisée selon la qualité du logement
+
+Classification visualisée selon la surface du logement
+
+## Clustering
+
+Déduire des groupes cohérents
+
+Toute personne normalement constituée voit ici 3 groupes.
+
+Pourquoi ?
+
+Comment un algorithme peut-il:
+
+attribuer les individus à un groupe spécifique
+
+déduire le nombre de groupes
+
+## Customer Segmentation using K-Means Clustering
+
+K-means: Oups ?
+
+Ça n'a pas l'air si simple.
+
+## Méthodologie:
+
+Initialisation
+
+Capture
+
+Re-centrage
+
+Itération jusqu'à convergence
+
+## CustomerSegmentationusingK-MeansClustering
+
+Gaussian Mixture Model (GMM)
+
+Méthodologie similaire*, mais :
+
+K-means distance sphérique
+
+GMM distance élipsoïdale
+
+*Même ordre des étapes, mais les étapes sont sensiblement différentes
+
+DBSCAN
+
+Mesure de densité, considère ensemble les points qui se "touchent"
+
+Déduit automatiquement le nombre de groupes. Contrairement au k-means et GMM
+
+## CustomerSegmentationusingDBSCAN
+
+--------------------------------------------------------------------------------
+
+CHUNK 26/43
+ID: 89a6cf9c-3cac-45b9-b283-e0c9ddbce62f
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_1\chunk_0002.md
+chunk_index: 2
+document: Cours_1
+document_dir: data_step01\Cours_1
+page_end: 30
+page_start: 20
+source: data_step00/Cours_1.pdf
+title: Cours_1
+
+CONTENT:
+## CustomerSegmentationusingK-MeansClustering
+
+Gaussian Mixture Model (GMM)
+
+Méthodologie similaire*, mais :
+
+K-means distance sphérique
+
+GMM distance élipsoïdale
+
+*Même ordre des étapes, mais les étapes sont sensiblement différentes
+
+DBSCAN
+
+Mesure de densité, considère ensemble les points qui se "touchent"
+
+Déduit automatiquement le nombre de groupes. Contrairement au k-means et GMM
+
+## CustomerSegmentationusingDBSCAN
+
+## Autres catégories
+
+Réduction dimension
+
+Avec le T-SNE .
+
+Evaluation locale i.e. délimitations des clusters
+
+Error = 2.08%
+
+Error = 1.13%
+
+Avec le PCA .
+
+Evaluation globale i.e. forme principale
+
+## Formulation problème
+
+Définir le problème:
+
+Type: Régression, classification, clustering ?
+
+Approche: Supervisée, non supervisée ? (à suivre)
+
+Évaluer les données disponibles:
+
+Volume nécessaire
+
+Disponibilité et qualité des données
+
+Objectifs et contraintes:
+
+Résultats attendus, et mesures d'évaluation (KPIs)
+
+Temps, ressources, budget, techniques
+
+4. Méthodes
+
+## ML Supervisé vs Non Supervisé
+
+Supervisé = étiquette / label / Y Régression, classification
+
+Non supervisé = pas d'étiquette
+
+Clustering, réduction dimension
+
+## Modèles simples vs DL
+
+Adapté au problème: overfitting/underfitting
+
+Interprétable: poids, variables, résultats
+
+Complexité algorithmique / scalable: 𝐵𝑖𝑔 𝑂 𝑛
+
+Volume données requis, prétraitements requis
+
+Temps de développement / déploiement
+
+Robustesse, flexibilité
+
+Maintenance, mise à jour
+
+Goodness of fit vs
+
+Complexité
+
+## Méthodes complémentaires
+
+Semi-supervisé
+
+Reinforcement Learning
+
+Self-play
+
+Diffusion
+
+Auto-encoder
+
+GANs
+
+--------------------------------------------------------------------------------
+
+CHUNK 27/43
+ID: 3a83f55d-be33-4d04-8770-b031f6ecde0d
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_2\chunk_0001.md
+chunk_index: 1
+document: Cours_2
+document_dir: data_step01\Cours_2
+page_end: 18
+page_start: 1
+source: data_step00/Cours_2.pdf
+title: Cours_2
+
+CONTENT:
+## Machine Learning
+
+Alexis BOGROFF
+
+alexis.bogroff.prof@gmail.com
+
+## Session 2
+
+## 1. Préparation des données
+
+Sélection des variables
+
+Principe de parcimonie, compléxité
+
+Equilibre des classes
+
+Dataset split
+
+Good fit, overfitting et double descent
+
+Optimisation hyper-paramètres
+
+Features transformations
+
+Entraînement I
+
+## Préparation des données
+
+## Sélection des variables
+
+Pour quel objectif ? (RGPD)
+
+## Prédiction prix voiture
+
+Marque
+
+Modèle
+
+Etat
+
+Nb kilomètres
+
+Lieu
+
+## Prédiction prix poire
+
+Espèce
+
+Poids
+
+Bio
+
+## Prédiction défaut faux billet
+
+Longueur
+
+Largeur
+
+## Prédiction météo
+
+Température
+
+Humidité
+
+Pression
+
+Précipitations ml
+
+## Régression
+
+vs.
+
+-Texte
+
+Variables qualitatives
+
+-Chiffres Variables quantitatives Variables booléennes
+
+## Computer Vision (Deep Learning)
+
+-Photos
+
+-Vidéos
+
+## Computer Vision.
+
+Photos / vidéos bonne & mauvaise poire Photos / vidéos bonne & mauvaise voiture Photos / vidéos vrais & faux billets Photos / vidéos satellite au cours du temps
+
+## Dimension problème ?
+
+Combien de variables 4 vs 1920 x 1080 x 3
+
+Quel espace de stockage Pour 100.000 data: 4 x 600 KB vs 600 GB
+
+Quel compute CPU vs GPU
+
+Quel modèle Régression simple vs Deep (CNN, Transfo.)
+
+## Domain Knowledge
+
+Recul, bon sens
+
+Solutions simples
+
+Programmes spécifiques
+
+Variables utiles connues via expérience et formation
+
+## Approche Quantitative.
+
+Manque de recul
+
+Solution complexes
+
+Modèles généraux
+
+Variables utiles trouvées via mesures statistiques
+
+## Sélection des variables (individus)
+
+## Non Représent..
+
+Déséquilibre classes
+
+Volume données insuffisant
+
+Mauvaise sélection des individus (biais)
+
+## Représentative.
+
+Equilibre classes
+
+Volume données adapté
+
+Sélection individus aléatoire ou attentive
+
+Variable faiblement corrélée
+
+## Sur-Représent..
+
+Variable fortement corrélée
+
+Transformation onehot encoder explosive
+
+## Parcimonie
+
+= Maximiser performances en minimisant le coût / risque
+
+= Equilibre et précaution
+
+## Quoi ?
+
+Complexité approche et modèle
+
+Volume données
+
+Quantité et complexité compute
+
+Stabilité, évolutivité, maintenance, interprétabilité
+
+## Peu complexe
+
+Facile
+
+Rapide
+
+Interprétable
+
+Peu de maintenance
+
+Risque underfitting
+
+Problèmes simples uniquement
+
+Peu scalable
+
+Pas de transfert learning
+
+## Très complexe
+
+Implémentation complexe
+
+Lourd et lent
+
+Difficilement interprétable
+
+Maintenance coûteuse
+
+Risque overfitting
+
+Problèmes complexes
+
+Scalable
+
+Transfert learning
+
+## Equilibre des classes
+
+## Classes équilibrées.
+
+Accuracy utilisable
+
+50 % chien 50 % chats
+
+Modèle naïf = 50% perf.
+
+## Classes déséquilibrées .
+
+Accuracy in utilisable
+
+99 % chien 1 % chats
+
+Modèle naïf = 99% perf.
+
+Comment corriger problème déséquilibre ?
+
+Utilisation autre mesure de performance (Accuracy => Recall)
+
+Création données synthétiques (transformations, interpolations) (2k chiens vs 1k chats => 2k chiens vs 2k chats)
+
+Suppression données classe majoritaire (2k chiens vs 1k chats => 1k chiens vs 1k chats)
+
+Réviser le problème (finance prédiction défaut vs prédiction baisse)
+
+Modèle connu: SMOTE.
+
+## Accuracy.
+
+Focus sur les bonnes réponses
+
+Focus sur les défauts de paiements (classe minoritaire)
+
+--------------------------------------------------------------------------------
+
+CHUNK 28/43
+ID: 5ef44b1f-57a3-4b25-ab6d-8fcbfbb263f1
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_2\chunk_0002.md
+chunk_index: 2
+document: Cours_2
+document_dir: data_step01\Cours_2
+page_end: 29
+page_start: 17
+source: data_step00/Cours_2.pdf
+title: Cours_2
+
+CONTENT:
+## Accuracy.
+
+Focus sur les bonnes réponses
+
+Focus sur les défauts de paiements (classe minoritaire)
+
+## Dataset Split
+
+Quoi et pourquoi ?
+
+Objectif ultime : fonctionner en production.
+
+Entraînement sur données passées
+
+Evaluation performances sur données passées
+
+=> Besoin de simuler le futur sur données passées
+
+## Comment ?
+
+>>> from sklearn.model_selection import train_test_split >>> X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.33, random_state=42)
+
+## Possibilités
+
+70% train, 30% test
+
+50% train, 20% cross-validation, 30% test
+
+Dépend du volume de données, si petit => majorité en train
+
+## Good fit, over/under-fitting
+
+Objectif ultime ?
+
+fonctionner en production.
+
+Equilibre complexité modèle,. adaptée au problème
+
+Mémorisation vs.
+
+Détection de pattern
+
+Evaluation performances sur jeu de train et jeu de test .
+
+Objectif : perf. train = perf. test
+
+## Double descent
+
+Modèles simples vs.
+
+Deep Learning
+
+Intérêt à augmenter complexité du modèle au-delà du point d'overfitting maximum
+
+## Optimisation hyper-paramètres
+
+Hyper-paramètres = paramètres qui ne s'entraînent pas*
+
+## Méthodes
+
+Manuelle
+
+Grid-search
+
+Optimisation Bayesienne
+
+## Features transformations
+
+Quoi ? Objectif ultime ? fonctionner en production. Modification des variables Création de variables synthétiques exemples - date de naissance => age - prix => log(prix)
+
+## Entraînement I
+
+Install & Import Sklearn
+
+Fit régression linéaire
+
+Fit régression polynomiale
+
+Séparer jeu de données en train et test
+
+Evaluation goodness of fit train et test sets
+
+Définir le degré de polynome idéal
+
+--------------------------------------------------------------------------------
+
+CHUNK 29/43
+ID: d18f3b29-cbb9-4184-98b3-9356c3d1ff40
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_4_Hyperparameter_tunning\chunk_0001.md
+chunk_index: 1
+document: Cours_4_Hyperparameter_tunning
+document_dir: data_step01\Cours_4_Hyperparameter_tunning
+page_end: 8
+page_start: 1
+source: data_step00/Cours_4_Hyperparameter_tunning.pdf
+title: Cours_4_Hyperparameter_tunning
+
+CONTENT:
+## Lecture: Regularisation & Model Selection
+
+## Learning Objectives
+
+Quickly refresh key model selection and hyperparameter tuning techniques.
+
+Understand the trade-offs of different tuning strategies in practice.
+
+## Model Selection: Key Trade-offs
+
+## Choosing the Right Model:
+
+Simplicity vs. complexity (e.g., linear models vs. ensembles).
+
+Performance vs. interpretability (when is a black-box model acceptable?).
+
+Computational cost vs. predictive power.
+
+## Practical Considerations:
+
+Business constraints (speed, deployment feasibility).
+
+Data availability and quality.
+
+Model robustness and stability.
+
+## Hyperparameter Tuning with Cross-Validation
+
+## Cross-Validation Methods:
+
+K-Fold Cross-Validation: Splits data into k subsets, trains on k -1 and validates on the remaining, iterating k times.
+
+Leave-One-Out Cross-Validation (LOOCV): Special case of K-Fold where k = N (number of samples), computationally expensive but unbiased.
+
+Stratified K-Fold: Ensures class proportions are maintained in each fold, useful for imbalanced datasets.
+
+Nested Cross-Validation: Uses inner folds for hyperparameter tuning and outer folds for evaluation, reducing bias in model selection.
+
+## Choosing the Right Method:
+
+Small Datasets: LOOCV or K-Fold (small k ).
+
+Large Datasets: K-Fold or Stratified K-Fold.
+
+Preventing Overfitting: Nested Cross-Validation for robust model selection.
+
+Computational Constraints: K-Fold is a good trade-off between accuracy and efficiency.
+
+## Example: 3-Fold Nested Cross-Validation
+
+| Outer Fold | Best Hyperparameters |
+|---------------|--------------------------------------------------------------------------------------------------------|
+| Fold 1 Fold 2 | max depth=2, min samples leaf=4, criterion='entropy' max depth=8, min samples leaf=4, criterion='gini' |
+
+Inner fold helps in selecting the best optimal hyperparameters (for this fold).
+
+Outer fold uses these optimal hyperparameters to evaluate the model performance.
+
+We need a strategy to choose the final model:
+
+Most Frequently Selected Values For discrete values, pick the hyperparameter set that appears most often across folds (here 8, 4, gini).
+
+For continuous values, compute the average of the best hyperparameter values (here 6,
+
+Averaging Numeric Values 6, not applicable).
+
+Retrain on Full Dataset Use the most common/best hyperparameters to train the final model on the entire dataset.
+
+## Hyperparameter Tuning Strategies
+
+## Common Methods:
+
+Grid Search: Exhaustive but expensive.
+
+Random Search: More efficient, explores diverse options.
+
+Bayesian Optimization: Uses probabilistic models to guide search.
+
+## Choosing the Right Strategy:
+
+Based on Computational Budget: Grid search for small parameter spaces, random search for larger ones.
+
+Model Complexity: Bayesian optimization is better for expensive models.
+
+Time Constraints: Random search and Bayesian optimization are generally faster than exhaustive methods.
+
+## Evaluating Regression Model Predictions
+
+## 1. Predicted vs. True Values Plot:
+
+Scatter plot of predicted vs actual values.
+
+Ideal case: Points should align along the y = x line.
+
+Helps identify bias, underfitting, or systematic errors.
+
+--------------------------------------------------------------------------------
+
+CHUNK 30/43
+ID: 67c11552-f732-4b95-a167-75b2615fe113
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_4_Hyperparameter_tunning\chunk_0002.md
+chunk_index: 2
+document: Cours_4_Hyperparameter_tunning
+document_dir: data_step01\Cours_4_Hyperparameter_tunning
+source: data_step00/Cours_4_Hyperparameter_tunning.pdf
+title: Cours_4_Hyperparameter_tunning
+
+CONTENT:
+## Evaluating Regression Model Predictions
+
+## 1. Predicted vs. True Values Plot:
+
+Scatter plot of predicted vs actual values.
+
+Ideal case: Points should align along the y = x line.
+
+Helps identify bias, underfitting, or systematic errors.
+
+## 2. Residual Analysis:
+
+Residuals ( y true -y pred ) should be randomly distributed.
+
+Histogram or Kernel Density Estimate (KDE) compared to a normal distribution.
+
+## 3. QQ-Plot:
+
+Compares residual distribution with a theoretical normal distribution.
+
+Deviations from the diagonal indicate non-normal residuals.
+
+## 4. Additional Checks:
+
+Homoscedasticity: Residuals should have constant variance.
+
+Multicollinearity: Variance Inflation Factor (VIF) check.
+
+--------------------------------------------------------------------------------
+
+CHUNK 31/43
+ID: 79624ad8-e8e5-4524-86ba-6bcea95792b0
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_5.1_Random_forests\chunk_0001.md
+chunk_index: 1
+document: Cours_5.1_Random_forests
+document_dir: data_step01\Cours_5.1_Random_forests
+page_end: 9
+page_start: 1
+source: data_step00/Cours_5.1_Random_forests.pdf
+title: Cours_5.1_Random_forests
+
+CONTENT:
+## Lecture: Random Forests
+
+## Introduction to Random Forests
+
+Random Forest is an ensemble learning method.
+
+It builds multiple decision trees and combines their outputs.
+
+Used for both classification and regression tasks.
+
+Helps reduce overfitting compared to a single decision tree.
+
+Model from Breiman's original paper (2001)
+
+## Difference Between a Decision Tree and Random Forest
+
+## 1. Bootstrapping (Sampling with Replacement)
+
+Generates multiple datasets of the same size as the original.
+
+Each sample contains about 63.2% of unique data points.
+
+## 2. Training Multiple Decision Trees
+
+Each tree is trained independently on a different bootstrap sample.
+
+## 3. Trees use a Random Set of Feature at Each Split
+
+Instead of using all features, each split considers a random subset . √
+
+Classification: Uses m = d features.
+
+Regression: Uses m = d / 3 features.
+
+## 4. Aggregation of Predictions
+
+Classification: Uses majority voting among trees.
+
+Regression: Averages predictions from all trees.
+
+## What is Bootstrap
+
+## Bagging = B ootstrap Agg regat ing .
+
+Given dataset D = { ( x 1 , y 1 ) , ..., ( x n , y n ) } .
+
+Create B bootstrap samples D b (same size than D), by sampling with replacement.
+
+Each bootstrap sample contains approximately 63 . 2% unique samples.
+
+Reminder: ( 1 -1 n ) n ≈ e -1 as n →∞ , which explains the sampling probability.
+
+These 37% are used as Out-of-Bag (OOB) data to provide an unbaised estimate of the model errors.
+
+## What is Aggregating
+
+This aggregation is the mechanism to compute the overall prediction of the model by combining the independent predictions of each tree.
+
+It reduces variance over a simple Tree model by averaging multiple independent models (same than financial porfolio risk minimisation).
+
+Classification:
+
+Majority Voting.
+
+Regression:
+
+Averaging.
+
+## Decision Tree Construction in Random Forest
+
+## Splitting Criteria:
+
+Reminder of metrics:
+
+For Classification: Gini Impurity G ( X ) = 1 -∑ C i =1 p 2 i
+
+For Regression: Mean Squared Error MSE = 1 n ∑ n i =1 ( y i -¯ y ) 2
+
+Random Feature Selection:
+
+Each node considers only a random subset of m features.
+
+This reduces the correlation between trees, improving generalization. √
+
+For Classification: m = d
+
+For Regression: m = d 3
+
+## Feature Importance in Random Forest
+
+Mean Decrease in Impurity (MDI)
+
+## Where Random Forest Shines
+
+## Conditions for Optimal Performance:
+
+The data is structured (tabular)
+
+It contains both numerical and categorical features.
+
+There are many features , which may have weak individual predictive power.
+
+There are complex feature interactions , but deep learning would be overkill.
+
+The data is of small to medium size.
+
+The data is noisy or have missing values.
+
+## Random Forest and Dataset Size
+
+## Best Suited for Small to Medium-Sized Datasets:
+
+Scalability and Training Time: Handles moderately large datasets, but computational and memory demands increase significantly with size.
+
+Interpretability: Ideal for smaller datasets where feature importance scores provide actionable insights.
+
+Data Requirements: Performs well with limited data by combining weak signals into strong predictions, unlike deep learning which requires large datasets.
+
+--------------------------------------------------------------------------------
+
+CHUNK 32/43
+ID: 13cf060a-e44b-475c-8c12-eb737ec9dccd
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_5.1_Random_forests\chunk_0002.md
+chunk_index: 2
+document: Cours_5.1_Random_forests
+document_dir: data_step01\Cours_5.1_Random_forests
+page_end: 12
+page_start: 10
+source: data_step00/Cours_5.1_Random_forests.pdf
+title: Cours_5.1_Random_forests
+
+CONTENT:
+## Random Forest and Dataset Size
+
+## Best Suited for Small to Medium-Sized Datasets:
+
+Scalability and Training Time: Handles moderately large datasets, but computational and memory demands increase significantly with size.
+
+Interpretability: Ideal for smaller datasets where feature importance scores provide actionable insights.
+
+Data Requirements: Performs well with limited data by combining weak signals into strong predictions, unlike deep learning which requires large datasets.
+
+## Caution:
+
+For very large datasets, consider alternatives like Gradient Boosted Trees (e.g., XGBoost, LightGBM) or Deep Learning .
+
+## Why Businesses Rarely Use Random Forest in Production
+
+## Challenges in Business Adoption:
+
+Interpretability Requirements: Businesses prefer models like Logistic Regression that provide clear decision rules.
+
+Computational Costs: Random Forest is slow for large datasets, making XGBoost or LightGBM better alternatives.
+
+Deployment Complexity: Requires more memory and processing power compared to simpler models.
+
+Regulatory Concerns: Industries like finance and healthcare need transparent models to comply with regulations.
+
+Preference for Simplicity: Businesses often prioritize models that are easy to maintain and explain to stakeholders.
+
+## Where Random Forest is Most Practical
+
+## RF is commonly used in:
+
+Exploratory Analysis: Identifying important features before using simpler models.
+
+Research and Prototyping: Initial modeling before transitioning to more interpretable models for production.
+
+Backend Systems: Fraud detection, risk assessment, and anomaly detection where explanations are less critical.
+
+Takeaway: RF is powerful but often replaced by simpler or more efficient models in production settings.
+
+## Comparison with Previous Classification Models
+
+## Key Comparison:
+
+| Aspect | Logistic Regression | KNN | Random Forest |
+|----------------------|-----------------------|------------------|-------------------|
+| Data Type | Num/Categ | Num/Categ | Num/Categ |
+| Interpretability | High | Low | Medium |
+| Overfitting Risk | Low if Regularized | Depends on K | Low |
+| Computational Cost | Low | High (Inference) | Medium (Training) |
+| Handles Missing Data | No | No | Yes |
+| Non-Linearity | No | Yes | Yes |
+| Large Datasets | Good | Bad | Average |
+| Feature Importance | Yes | No | Yes |
+
+--------------------------------------------------------------------------------
+
+CHUNK 33/43
+ID: 8f5a36eb-5b48-4bba-ab84-10fd5c70193e
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_5.2_Boosting\chunk_0001.md
+chunk_index: 1
+document: Cours_5.2_Boosting
+document_dir: data_step01\Cours_5.2_Boosting
+page_end: 12
+page_start: 1
+source: data_step00/Cours_5.2_Boosting.pdf
+title: Cours_5.2_Boosting
+
+CONTENT:
+## Lecture 7: Boosting Methods
+
+## Alexis BOGROFF Course on Supervised Learning Problems @Albert School March 2, 2025
+
+## Roadmap
+
+Adaboost
+
+Gradient Boosting (GBM)
+
+Extreme Gradient Boosting (XGBoost)
+
+## What is Boosting?
+
+Boosting is an ensemble learning technique that combines multiple weak learners to create a strong classifier.
+
+Weak learners are often shallow decision trees (stumps).
+
+Models are trained sequentially, with each model correcting the errors of its predecessor.
+
+Reduces bias and variance, improving model performance.
+
+## Boosting Framework
+
+Given training data:
+
+Boosting constructs an additive model:
+
+where:
+
+h m ( x ): Weak learners (e.g., decision trees)
+
+α m : Model weights
+
+M : Number of learners
+
+Each learner corrects the mistakes of the previous one.
+
+## AdaBoost (Adaptive Boosting)
+
+## Key Steps:
+
+Initialize weights: w (1) i = 1 n for all samples.
+
+Train a weak learner h m ( x ).
+
+Compute weighted error:
+
+Compute weight of weak learner:
+
+Update sample weights:
+
+Final classifier:
+
+## Training the Second Weak Model in AdaBoost
+
+Train the second weak model h 2 ( x ) using the reweighted dataset. This decision stump selects the best split based on weighted Gini impurity .
+
+Compute weight of the second weak model:
+
+Repeat the process by adjusting weights and training additional weak learners.
+
+## Standard vs. Weighted Dataset in Decision Stumps
+
+## Standard Dataset (Equal Weights)
+
+| Sample | Feature x 1 | Feature x 2 | True Class y | Initial Weight w (1) i |
+|----------|---------------|---------------|----------------|--------------------------|
+| 1 | 1 | 3 | +1 | 0.2 |
+| 2 | 2 | 2 | -1 | 0.2 |
+| 3 | 3 | 1 | +1 | 0.2 |
+| 4 | 3 | 3 | -1 | 0.2 |
+| 5 | 2 | 1 | +1 | 0.2 |
+
+First Decision Stump Rule:
+
+'If x 1 < 2, predict - 1, otherwise predict +1'
+
+Misclassified Samples:
+
+1, 2, 4
+
+Weighted Error:
+
+glyph[epsilon1] 1 = 0 . 6
+
+## Updated Weighted Dataset After First Stump
+
+## New Weights After First Iteration
+
+| Sample | Feature x 1 | Feature x 2 | True Class y | Updated Weight w (2) i |
+| 1 | 1 | 3 | +1 | 0.33 |
+| 2 | 2 | 2 | -1 | 0.33 |
+| 3 | 3 | 1 | +1 | 0.1 |
+| 4 | 3 | 3 | -1 | 0.33 |
+| 5 | 2 | 1 | +1 | 0.1 |
+
+## Impact on the Next Stump:
+
+Misclassified samples now have a higher weight.
+
+The next decision stump prioritizes reducing errors on these high-weight samples.
+
+The process continues iteratively, refining the model.
+
+## Weighted Gini Impurity Calculation
+
+## Weighted Gini Impurity:
+
+where W j is the total weight of samples in node j , and G j is the Gini impurity of node j , and for p c the probability of class c in a given node:
+
+## Example Calculation:
+
+Left Node: W L = 0 . 80 , G L = 0 . 50
+
+Right Node: W R = 1 . 20 , G R = 0 .
+
+The split with the lowest weighted Gini impurity is chosen.
+
+## Why Are Weights Updated in AdaBoost?
+
+Main Concept: AdaBoost adjusts the sample weights after each iteration to focus on most important errors (sort of attention mechanism).
+
+Misclassified samples have their weight increased.
+
+Correctly classified samples have their weight decreased.
+
+α m controls this update based on the quality of the previous model.
+
+If a model is unreliable, it has less impact on sample weights.
+
+This ensures that only strong models influence future learning.
+
+--------------------------------------------------------------------------------
+
+CHUNK 34/43
+ID: 1adba5cf-61bb-4c33-89ff-643ed82aaa82
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_5.2_Boosting\chunk_0002.md
+chunk_index: 2
+document: Cours_5.2_Boosting
+document_dir: data_step01\Cours_5.2_Boosting
+page_end: 19
+page_start: 13
+source: data_step00/Cours_5.2_Boosting.pdf
+title: Cours_5.2_Boosting
+
+CONTENT:
+## Weight Update Formula
+
+Main Concept : AdaBoost updates sample weights using the rule:
+
+w ( m ) i : Current weight of sample i
+
+α m : Reliability of classifier h m ( x )
+
+y i : True label of sample i ( ± 1)
+
+h m ( x i ) : Prediction of classifier m
+
+## Explanation
+
+If sample correctly classified:
+
+i.e. y i = h m ( x i )
+
+thus y i h m ( x i ) = 1
+
+thus e -α m will be smaller than 1, and even closer to 0 as α m is large.
+
+wich implies that the previous weight w i will de reduced by the update.
+
+If sample is misclassified ( y i = h m ( x i )), the weight will be increased by the update.
+
+This forces the next model to focus on past errors .
+
+## Effect of Quality (Informativeness) of Previous Model
+
+## Main Concept
+
+α m measures the quality of the previous model.
+
+If the model was highly accurate (low error), then α m is large, and the weight update is significant.
+
+If the model was close to random guessing (error ≈ 0 . 5), then α m ≈ 0, and weights remain almost unchanged.
+
+This prevents giving too much importance to unreliable models.
+
+If α m is large (previous model was good, i.e. informative):
+
+For a correctly classified point, e -α m tends faster to 0.
+
+For a misclassified point, e α m become large faster.
+
+Extreme Example with α m = 5:
+
+then e -5 ≈ 0 . 0067 (high weight reduction for a correct point).
+
+then e 5 ≈ 148 (significant weight increase for a misclassified point).
+
+## Number of Weak Models in AdaBoost
+
+M is a hyperparameter in AdaBoost.
+
+Too few models ( M is small) ⇒ Underfitting.
+
+Too many models ( M is large) ⇒ Overfitting risk, longer training time.
+
+Start with M = 50 or M = 100, and tune based on performance.
+
+Use cross-validation to find the best number of weak learners.
+
+## Introduction to Gradient Boosting
+
+Boosting algorithm based on gradient descent.
+
+Iterative improvement of a weak model.
+
+Used in regression and classification.
+
+## How GBM Works
+
+## Main Steps:
+
+Model initialization: F 0 ( x ) = arg min c ∑ n i =1 L ( y i , c )
+
+Compute pseudo-residuals:
+
+Fit a weak learner h m ( x ) to these residuals.
+
+Optimize the step size:
+
+Update the model:
+
+## Difference Between GBM and AdaBoost
+
+## AdaBoost:
+
+Implicitly minimizes an exponential loss function.
+
+Adjusts sample weights based on misclassification.
+
+Primarily designed for classification, but regression variants (AdaBoost.R) exist.
+
+## Gradient Boosting:
+
+Minimizes any differentiable loss function (e.g., squared error, log-loss).
+
+Uses a gradient descent approach to optimize the weak learners.
+
+Works well for both regression and classification.
+
+## Advantages of GBM over AdaBoost:
+
+More flexible: Can handle different loss functions, making it natively suitable for both regression and classification.
+
+More robust to noise and outliers compared to AdaBoost, which can be sensitive due to its (exponentially) reweighting mechanism.
+
+Can regularize models effectively using techniques like shrinkage, subsampling (stochastic gradient boosting), and tree constraints.
+
+Generally achieves higher predictive accuracy, especially for complex datasets. March 2, 2025
+
+## Regularization in GBM vs AdaBoost
+
+--------------------------------------------------------------------------------
+
+CHUNK 35/43
+ID: 9850a490-963e-45e1-baa5-207f254df2f0
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_5.2_Boosting\chunk_0003.md
+chunk_index: 3
+document: Cours_5.2_Boosting
+document_dir: data_step01\Cours_5.2_Boosting
+page_end: 26
+page_start: 20
+source: data_step00/Cours_5.2_Boosting.pdf
+title: Cours_5.2_Boosting
+
+CONTENT:
+## Regularization in GBM vs AdaBoost
+
+## Gradient Boosting (GBM):
+
+Supports shrinkage (learning rate) to control the contribution of each new weak learner and prevent overfitting.
+
+Uses subsampling (stochastic boosting) by training on a randomly selected subset of the data to improve generalization.
+
+Applies tree constraints (max depth, min samples per leaf) and supports L1/L2 regularization on leaf values (e.g., XGBoost).
+
+Lacks an explicit learning rate to scale the influence of weak learners.
+
+Does not perform random subsampling ; trains on the full dataset, only adjusting sample weights.
+
+Typically uses decision stumps (depth-1 trees) but does not have built-in mechanisms to constrain deeper trees.
+
+## Summary:
+
+GBM optimizes the overall model using gradient-based updates.
+
+AdaBoost naively minimizes errors by adjusting sample importance.
+
+## What is XGBoost?
+
+XGBoost (eXtreme Gradient Boosting) is an optimized, scalable, and efficient gradient boosting algorithm.
+
+Used for both classification and regression tasks.
+
+Based on decision trees but improved with:
+
+Gradient-based optimization
+
+Regularization to prevent overfitting
+
+Histogram-based split finding
+
+Automatically handles missing values
+
+Instead of predicting the actual target y , the tree learns the adjustments needed to bring the predictions closer to the correct values.
+
+## GBM vs XGBoost: Key Differences
+
+| Feature | GBM | XGBoost |
+|-----------------------------|----------------------------------|-----------------|
+| Uses gradient only | Gradient + Hessian | Optimization |
+| Tries all thresholds (slow) | Histogram-based binning (faster) | Split Finding |
+| No built-in regularization | L1 and L2 regularization | Regularization |
+| Requires imputation | Handles missing values | Missing Values |
+| Hard to parallelize | Optimized for parallel execution | Parallelization |
+| Pre-pruning | Post-pruning with ( γ ) | Tree Pruning |
+| Medium datasets | Optimized for large-scale data | Scalability |
+
+## Summary of XGBoost Process
+
+Initialize the model : Use the mean ( F 0 ) for regression or log-odds for classification.
+
+Compute gradients and Hessians : First and second derivatives of the loss function.
+
+Find the best split : Use histogram-based binning and compute split gain.
+
+Build decision trees : Each tree corrects previous errors.
+
+Apply regularization : Avoid overfitting with L1/L2 penalties.
+
+Make final predictions : Convert log-odds to probabilities (classification) or sum up tree predictions (regression).
+
+## Step 1: Initialize the Model
+
+XGBoost starts with an initial prediction F 0 ( x ).
+
+Regression: F 0 is the mean of the target values.
+
+Binary Classification: F 0 is initialized using log-odds:
+
+Example: If p = 0 . 3, then F 0 = log(0 . 4286) ≈ -0 . 847.
+
+Final prediction: Convert log-odds to probability using the sigmoid function and classify based on a threshold (e.g., 0.5).
+
+## Step 2: Compute Gradients and Hessians
+
+To optimize the loss function, XGBoost uses a second-order Taylor approximation:
+
+First-order derivative (Gradient):
+
+Second-order derivative (Hessian):
+
+## Step 3: Build Decision Trees by Finding the Best Splits
+
+--------------------------------------------------------------------------------
+
+CHUNK 36/43
+ID: e87360a6-c6cc-4284-88ca-85d4d09d043d
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_5.2_Boosting\chunk_0004.md
+chunk_index: 4
+document: Cours_5.2_Boosting
+document_dir: data_step01\Cours_5.2_Boosting
+page_end: 30
+page_start: 26
+source: data_step00/Cours_5.2_Boosting.pdf
+title: Cours_5.2_Boosting
+
+CONTENT:
+## Step 2: Compute Gradients and Hessians
+
+To optimize the loss function, XGBoost uses a second-order Taylor approximation:
+
+First-order derivative (Gradient):
+
+Second-order derivative (Hessian):
+
+## Step 3: Build Decision Trees by Finding the Best Splits
+
+## Find the best feature j and threshold s that maximizes gain:
+
+Instead of all possible thresholds, XGBoost uses a histogram-based approach .
+
+Feature values are grouped into bins (default: 256 bins).
+
+Select the split that maximizes the gain:
+
+g i : First-order gradient of the loss function.
+
+h i : Second-order derivative (Hessian).
+
+g L , g R , g P : Gradient sums for left, right, and parent nodes.
+
+h L , h R , h P : Hessian sums for left, right, and parent nodes.
+
+λ : Regularization parameter.
+
+γ : Complexity penalty for adding new splits (minimum gain).
+
+Missing values are assigned to the branch that maximizes gain.
+
+## Step 4: Build the Final (Intermediary) Model
+
+Each tree corrects errors made by previous trees.
+
+The prediction is updated iteratively:
+
+where η is the learning rate and h m ( x ) is the new tree.
+
+## Step 5: Regularization
+
+XGBoost includes L1 and L2 regularization to prevent overfitting.
+
+The regularized loss function:
+
+## where:
+
+λ controls L2 regularization (shrinks weights).
+
+γ penalizes tree complexity (fewer leaves).
+
+T is the number of leaves in the tree.
+
+## Step 6: Make Final Prediction
+
+The final prediction is made by summing the outputs of all trees.
+
+For classification, apply the sigmoid function:
+
+Convert to class labels using a threshold (e.g., 0.5):
+
+## Comparison of Boosting Methods
+
+| Feature | AdaBoost | XGBoost | LightGBM |
+|-------------------------|---------------------------------------|--------------------------------------------|------------------------------------------------------|
+| Tree Growth | Depth-1 stumps | Depth-wise (level- wise) | Leaf-wise (splits most promising leaf) |
+| Split Finding | Weighted in- stances | Histogram-based binning | GOSS + EFB (opti- mized for speed) |
+| Parallelization | Not parallel- friendly | Partial paralleliza- tion | Highly optimized for parallel execution |
+| Speed | Slow | Faster than GBM | Fastest (especially for large datasets) |
+| Memory Usage | Low | Moderate (stores histograms) | Low (feature bundling reduces memory) |
+| Overfitting Risk | High (very sen- sitive to noisy data) | Low (L1/L2 regular- ization, pruning) | Higher (aggressive leaf-wise splitting) |
+| Missing Values Handling | Not handled au- tomatically | Learns best split di- rection dynamically | Similar to XGBoost, but sometimes more efficient |
+| Best For | Simple, weak learners | Balanced per- formance, inter- pretability | Big data, high- dimensional sparse features March 2, |
+
+--------------------------------------------------------------------------------
+
+CHUNK 37/43
+ID: 0ee15cc5-b469-444b-a54b-870a272d9da9
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_5.3_Boucle_amelioration\chunk_0001.md
+chunk_index: 1
+document: Cours_5.3_Boucle_amelioration
+document_dir: data_step01\Cours_5.3_Boucle_amelioration
+page_end: 13
+page_start: 1
+source: data_step00/Cours_5.3_Boucle_amelioration.pdf
+title: Cours_5.3_Boucle_amelioration
+
+CONTENT:
+## Machine Learning
+
+## Session 8
+
+## Boucle d'amélioration
+
+Model based vs Data based
+
+1.Vérification données
+
+2.Augmentation données
+
+3.Feature engineering
+
+4.Interprétabilité
+
+2.Data Ops, ML Ops
+
+3.Limites
+
+## Vérification données
+
+Étudier pourquoi certains individus sont mal classifiés
+
+Approfondir le nettoyage de base
+
+Données manquantes
+
+Données redondantes
+
+Outliers
+
+Reprise encodage variables catégorielles
+
+Corrélations
+
+Etiquettes mal créées (label chien sur image de chat)
+
+Equilibre des classes
+
+Consistance des données (au fil du temps, entre les sources)
+
+## Augmentation des données
+
+## Volume.
+
+Récolter davantage d'individus
+
+## Qualité.
+
+Reprendre le processus pour améliorer la qualité des données récupérées
+
+## Variables.
+
+Récupérer des nouveaux signaux
+
+Transformer davantage les variables présentes (feature engineering)
+
+## Données synthétiques.
+
+Générer des nouvelles données à partir de modèles (basés sur compréhension de données déjà récupérées, e.g. via loi normale, LLMs)
+
+## Interprétabilité
+
+## Globale.
+
+Importance d'une variable sur les prédictions de l'ensemble du jeu de données
+
+Importance d'une variable pour un individu en particulier
+
+SHAP
+
+https://shap.readthedocs.io
+
+## Data Ops
+
+Quoi ?
+
+Production en
+
+continu
+
+Principe d'agilité, permet de délivrer à une fréquence plus élevée, tente d'automatiser un maximum le workflow, obtenir le feedback des utilisateurs et clients.
+
+Exemple : DevOps + utilisation de sklearn.pipeline, dashboard (Tableau, Power BI)
+
+https://datascientest.com/dataops
+
+## ML Ops
+
+Production en continu !
+
+Même principe que le DevOps et le DataOps, mais appliqué également à la mise en production des algorithmes de ML .
+
+Exemple : DevOps + WandB
+
+https://www.ml4devs.com/articles/mlopsmachine-learning-life-cycle/
+
+## Limites
+
+## Intrinsèques au modèle.
+
+Extrapolation pour RF, LLMs
+
+Hypothèses modèles : normalité, linéarité, lors d'évènement extrêmes
+
+Modèle limité
+
+Mesures inappropriées pour l'objectif métier
+
+Volume et diversité des données non représentatives
+
+Droit utilisation données (privées, protégées droits d'auteurs)
+
+Ethique : sexe, contrôle continu vie privée (big brother)
+
+--------------------------------------------------------------------------------
+
+CHUNK 38/43
+ID: 6c39d8bf-70d5-4a39-b527-9e0570041ec1
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_6.2_Hierarchical_clustering\chunk_0001.md
+chunk_index: 1
+document: Cours_6.2_Hierarchical_clustering
+document_dir: data_step01\Cours_6.2_Hierarchical_clustering
+page_end: 12
+page_start: 1
+source: data_step00/Cours_6.2_Hierarchical_clustering.pdf
+title: Cours_6.2_Hierarchical_clustering
+
+CONTENT:
+## Lecture: Hierarchical Clustering
+
+Alexis BOGROFF SDA June 7, 2025
+
+## Introduction to Hierarchical Clustering
+
+Unsupervised learning method for grouping similar data points.
+
+Alternative to K-means, GMM, DBSCAN which is easier to interpret.
+
+Number of clusters is defined a-posteriori (as opposed to k-means).
+
+Builds a hierarchy of clusters visualized using a dendrogram (sort of tree).
+
+## Two approaches
+
+## · Agglomerative
+
+Bottom-Up.
+
+Individual points are merged into larger clusters.
+
+## · Divisive
+
+Top-Down
+
+The whole dataset is recursively splitted.
+
+E.g. Recursive k-means.
+
+## Dendrogram
+
+## Steps in Agglomerative Clustering
+
+Compute the distance matrix for all points using a specific distance metric .
+
+Assign each point to its own cluster.
+
+Find and merge the closest clusters using a linkage criteria .
+
+Update the distance matrix and repeat until one cluster remains.
+
+## Distance Metrics
+
+Impact greatly the result, though no consistent statistical way to pick the best.
+
+Quantitative variables: Manhattan distance, Euclidean Distance
+
+Qualitative variables: Hamming Distance
+
+## Linkage Criteria Between Clusters
+
+## How is the distance between clusters measured - impacts how they merge:
+
+Single Linkage: Minimum distance between any two points in different clusters.
+
+Complete Linkage: Maximum distance between points in different clusters.
+
+Average Linkage: Mean distance between points in different clusters.
+
+Ward's Method: Minimizes variance within clusters.
+
+## Cluster Distance Measures
+
+## Single Link (Minimum Distance) 3
+
+Distance between the closest elements in clusters.
+
+Produces long chains of clusters.
+
+## Complete Link (Maximum Distance)
+
+Distance between the farthest elements in clusters.
+
+Encourages compact, spherical clusters.
+
+## Cluster Distance Measures (cont.)
+
+## Average Link (Mean Pairwise Distance)
+
+Average of all pairwise distances.
+
+Less affected by outliers than single or complete link.
+
+## Centroid Distance
+
+Measures distance between the centroids (means) of two clusters.
+
+## Ward's Method (Variance-Based)
+
+## Ward's Method (Minimizes the Increase in Within-Cluster Variance)
+
+Considers how merging two clusters affects the total variance.
+
+Weighted by cluster sizes to prevent bias towards smaller clusters.
+
+## How to Choose a Linkage Method?
+
+Single Linkage: Good for identifying elongated clusters, but prone to chaining.
+
+Complete Linkage: Produces compact clusters, but sensitive to outliers.
+
+Average Linkage: A balanced approach.
+
+Ward's Method: Optimal for variance minimization, commonly used in practice.
+
+## Advantages and Disadvantages of Hierarchical Clustering
+
+## Advantages:
+
+No need to specify the number of clusters in advance.
+
+Creates a hierarchical representation of data.
+
+## Disadvantages:
+
+Computationally expensive (O(n ² ) or O(n ³ )).
+
+Sensitive to outliers.
+
+--------------------------------------------------------------------------------
+
+CHUNK 39/43
+ID: 11b43ec5-0a48-42a5-88f4-3cf79a15f658
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_6.2_Hierarchical_clustering\chunk_0002.md
+chunk_index: 2
+document: Cours_6.2_Hierarchical_clustering
+document_dir: data_step01\Cours_6.2_Hierarchical_clustering
+page_end: 15
+page_start: 12
+source: data_step00/Cours_6.2_Hierarchical_clustering.pdf
+title: Cours_6.2_Hierarchical_clustering
+
+CONTENT:
+## Advantages and Disadvantages of Hierarchical Clustering
+
+## Advantages:
+
+No need to specify the number of clusters in advance.
+
+Creates a hierarchical representation of data.
+
+## Disadvantages:
+
+Computationally expensive (O(n ² ) or O(n ³ )).
+
+Sensitive to outliers.
+
+## Use Cases
+
+Gene expression analysis in biology.
+
+Customer segmentation in marketing.
+
+Document clustering in text analysis.
+
+Fraud detection in finance.
+
+Anomaly detection in network security.
+
+Social network analysis for community detection.
+
+Recommendation systems for personalized suggestions.
+
+## Python Implementation
+
+f rom scipy.cluster.hierarchy import dendrogram, linkage # Perform hierarchical clustering Z = linkage(X, method='ward') # Plot dendrogram(Z)
+
+f rom scipy.cluster.hierarchy import dendrogram, linkage, fcluster # Compute the linkage matrix linkage matrix = linkage(data, method='ward') # Get clusters num clusters = 3 clusters = fcluster(linkage matrix, num clusters, criterion='maxclust') # Plot the dendrogram dendrogram(linkage matrix)
+
+## Practice: Clustering Task with K-Means & Hierarchical Clustering
+
+Objective: Choose a dataset and apply clustering methods.
+
+## Steps:
+
+Visit the following link to find a dataset: https://en.wikipedia.org/wiki/ List_of_datasets_for_machine-learning_research
+
+Choose a dataset suitable for clustering.
+
+Apply the following clustering methods:
+
+K-Means Clustering
+
+Hierarchical Clustering
+
+Compare and analyze the results.
+
+--------------------------------------------------------------------------------
+
+CHUNK 40/43
+ID: d735978f-fbc3-4703-a6a6-c9b3d21881c5
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_6.3_Dbscan\chunk_0001.md
+chunk_index: 1
+document: Cours_6.3_Dbscan
+document_dir: data_step01\Cours_6.3_Dbscan
+page_end: 11
+page_start: 1
+source: data_step00/Cours_6.3_Dbscan.pdf
+title: Cours_6.3_Dbscan
+
+CONTENT:
+## Lecture: DBSCAN, Density-Based Spatial Clustering of Applications with Noise
+
+## History
+
+Introduced in 1996.
+
+Developed by Martin Ester, Hans-Peter Kriegel, J¨ org Sander, and Xiaowei Xu 1 .
+
+1 Wikipedia: https://en.wikipedia.org/wiki/DBSCAN
+
+## Pros
+
+Non-parametric.
+
+No need to set the number of clusters (k).
+
+Can fit complex cluster shapes.
+
+Reduces the single-link effect (thin lines of points connecting clusters).
+
+Robust to outliers.
+
+Intuitive hyperparameters.
+
+## Cons
+
+Sensitive to hyperparameters.
+
+Difficult to handle varying cluster densities.
+
+Suffers from the curse of dimensionality (Euclidean distance based).
+
+## Algorithm
+
+Core points : Must have at least MinPts neighbors (closer than glyph[epsilon1] ).
+
+Border points : Neighbor of a core point but do not satisfy MinPts .
+
+Noise points : Do not satisfy both, hence do not belong to any cluster.
+
+Points within a cluster are mutually density-connected .
+
+## Hyperparameters
+
+Distance metric: Way to measure the distance between two points.
+
+Default: Euclidean
+
+High dim: Cosinus or reduce using PCA, T-SNE.
+
+Other: Domain knowledge (Manhattan, Spherical)
+
+glyph[epsilon1] : Maximum distance between two points to consider them neighbors.
+
+Determined using the K-distance plot (similar to the Elbow plot).
+
+Domain knowledge can help.
+
+MinPts : Minimum number of points to form a cluster (including the point itself).
+
+Must be ≥ 3.
+
+A larger MinPts ensures significant clusters.
+
+Empirical rule: MinPts ≈ n dim +1.
+
+## Alternative: HDBSCAN
+
+Hierarchical version of DBSCAN:
+
+Better suited for clusters of varying densities.
+
+More difficult to interpret.
+
+More computanionally expensive O ( n 3 ) vs O ( n 2 ) or O ( log ( n )) for DBSCAN.
+
+DBSCAN with MinPts ≤ 2 is equivalent to hierarchical clustering with single-linkage, cutting the dendrogram at height glyph[epsilon1] .
+
+## Scenario & Time Complexity Comparison
+
+| Algorithm | Time Complexity | Scalability | Strengths | Weaknesses |
+|--------------|-------------------------------------------------|---------------|----------------------------------------------------------|---------------------------------------------------------------|
+| K-Means | O ( nkdi ) | High | Fast, scalable | Needs k , spherical clusters |
+| GMM | O ( nkdi ) | Mod-High | Semi-flexible shapes | Needs k , slow convergence (more iters than k-means) |
+| Hierarchical | O ( n 2 ) | Low | No k, captures hierarchy | Computationally expensive |
+| DBSCAN | O ( n log n ) (KD-tree) O ( n 2 ) (Brute force) | Moderate | No k, detects noise, finds ar- bitrarily shaped clusters | Does not force spherical shapes, sensitive to glyph[epsilon1] |
+
+## Exercise: Olist Customers Analysis
+
+Objective:
+
+Analyze Olist customer data.
+
+Load, analyze, and merge customer datasets (coherent variables).
+
+Apply clustering methods: K-means, GMM, Hierarchical Clustering, DBSCAN.
+
+Optimize each method (Elbow plot, Silhouette score).
+
+Select the most appropriate method per use case.
+
+Evaluate and compare clusters using T-SNE and ARI.
+
+Assess maintenance frequency with backward evaluation and ARI.
+
+Recommend a retraining periodicity.
+
+--------------------------------------------------------------------------------
+
+CHUNK 41/43
+ID: 5d64ba1c-c526-4cfd-88a9-e609a7dc1ba8
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_6.4_Best_practices\chunk_0001.md
+chunk_index: 1
+document: Cours_6.4_Best_practices
+document_dir: data_step01\Cours_6.4_Best_practices
+page_end: 8
+page_start: 1
+source: data_step00/Cours_6.4_Best_practices.pdf
+title: Cours_6.4_Best_practices
+
+CONTENT:
+## Lecture: Best Practices in ML
+
+## Guiding Principle
+
+## Business value outweighs technical perfection.
+
+Align the project with business needs and objectives.
+
+Identify the key KPIs: accuracy, interpretability, inference time, etc.
+
+Evaluate whether ML is necessary; often, simpler deterministic methods suffice.
+
+Consider constraints: compute resources, expertise, regulations, data access delays.
+
+## Project Priorities: A Practical Roadmap
+
+Understand your data.
+
+Build a robust data pipeline (data engineering).
+
+Automate repetitive and manual tasks.
+
+Focus on effective feature engineering.
+
+Use ML as an exploratory tool.
+
+Deploy models into production only after validation.
+
+## Model Selection Strategy
+
+Know the landscape: pros, cons, assumptions, and limitations of models.
+
+Favor interpretability, simplicity, and maintainability over marginal accuracy gains.
+
+Apply an iterative modeling approach:
+
+Start with a baseline (e.g., dummy regressor/classifier).
+
+Improve with linear models.
+
+Progress to non-linear models as justified.
+
+## Knowledge Management
+
+Document code, model assumptions, objectives, limitations, and future improvements.
+
+Facilitate collaboration and future maintenance.
+
+Prevent redundant efforts (e.g., reinventing the wheel).
+
+Anticipate risks of knowledge loss:
+
+Automating tasks may reduce human expertise.
+
+If the model fails, lack of documentation can paralyze operations.
+
+## Model Evaluation and Monitoring
+
+Choose metrics aligned with business KPIs (e.g., precision, recall, F1-score).
+
+Evaluate robustness on noisy, real-world data.
+
+Monitor models post-deployment for drift and performance decay.
+
+Implement alerts and thresholds for retraining triggers.
+
+## Experimentation and Reproducibility
+
+Track experiments: model versions, hyperparameters, data splits.
+
+Use experiment tracking tools (e.g., MLflow, Weights & Biases).
+
+Maintain reproducibility across environments and teams.
+
+Version control your data and configuration settings.
+
+## Final Thoughts
+
+ML is a tool; its success depends on context, data, and thoughtful execution.
+
+Prioritize understanding, structure, and communication over complexity.
+
+The best models are not just performant-they are sustainable, interpretable, and useful.
+
+--------------------------------------------------------------------------------
+
+CHUNK 42/43
+ID: 3ae51909-f72e-440e-a215-204feaae0eab
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_6_Unsupervised\chunk_0001.md
+chunk_index: 1
+document: Cours_6_Unsupervised
+document_dir: data_step01\Cours_6_Unsupervised
+page_end: 20
+page_start: 1
+source: data_step00/Cours_6_Unsupervised.pdf
+title: Cours_6_Unsupervised
+
+CONTENT:
+## Advanced Data Analytics - Machine Learning with Python
+
+Alexis Bogroff
+
+June 7, 2025
+
+## Presenter
+
+Alexis Bogroff Lecturer and Mentor in Data Science at Paris 1 Panthéon-Sorbonne, ESILV, Openclassrooms, EM-Lyon
+
+4 years Teaching Assistant and lecturer in VBA, Python for finance, SQL, Data Analysis and Data Science
+
+9 months Researcher Assistant at Paris 1 Panthéon-Sorbonne within H2020 European Project
+
+1 year Data Scientist at Pléiade Asset Management
+
+## Unsupervised Learning
+
+Clustering
+
+Dimensionality reduction
+
+Anomaly detection
+
+## Clustering Objective
+
+Assemble points into groups
+
+Result depend on data and algorithm
+
+## Clustering Models
+
+K-means
+
+Hierarchical clustering (dendrogram)
+
+DBSCAN
+
+See more at Clusering models comparison
+
+## K-means Clustering - Init phase
+
+## Example data
+
+## Randomly define centroids
+
+Attribute data points to nearest centroid
+
+## K-means Clustering - Iterate
+
+Iterate
+
+Re-compute centroids positions = average position of captured data points
+
+Re-attribute data points to nearest centroid (since centroids moved, nearest data points might not be the same)
+
+Stop when converged: all points attributed to same group after next iteration
+
+See K-means demonstration notebook
+
+## K-means Clustering - Characteristics
+
+## Pros
+
+Easy to understand and implement
+
+Fast to converge on small to large datasets, no convergence issue
+
+Drawbacks
+
+Requires to pre-define the number of centroids (groups)
+
+Mostly for spherical shaped groups
+
+Poor to find groups of different sizes
+
+Difficulty to handle noise
+
+## K-means Clustering - Define number of clusters
+
+Elbow method
+
+Elbow on the plot is the best number of K (centroids)
+
+Mathematically change sign of second order derivative for the marginal gain
+
+Silhouette method
+
+Shows distance between points of a cluster with points of the nearest cluster
+
+Silhouette coefficient should be higher than threshold
+
+For more see Silhouette analysis
+
+## Hierarchical Clustering / Dendrogram
+
+Tree structure
+
+Distance
+
+## Dimensionality reduction - Objectives
+
+Often used as data preparation techniques
+
+Or for visualization purposes
+
+Large dataset with many variables
+
+Long and costly computations
+
+Performances hindered by noise and multicolinearity
+
+Difficulty for interpretation
+
+Less is more: parcimony principle
+
+## Dimensionality reduction - Models
+
+Principal Components Analysis (PCA)
+
+T-SNE for visualization mostly
+
+## PCA for dimension reduction
+
+PCA creates Factorial planes (F1, F2, F3, F4, etc.)
+
+First planes capture the most variance (information)
+
+PCA creates Principal Components (linear transformations of variables)
+
+First components capture the most variance (information)
+
+It also computes Eigenvalues
+
+Using PCA partly means selecting the right number of PC (principal components)
+
+Advantages
+
+Helps understand relation between variables
+
+Relatively simple and efficient method on small and large data
+
+Conserves the general data aspect
+
+Opacify variables makes it harder for explanability
+
+Linear model, requires linear relations (exists a kernel version)
+
+Requires to standardize / normalize data
+
+--------------------------------------------------------------------------------
+
+CHUNK 43/43
+ID: 90848c9a-329b-4339-86ea-39159ade3018
+METADATA:
+auteur du cours: Alexis Bogroff
+chunk_file: data_step02\Cours_6_Unsupervised\chunk_0002.md
+chunk_index: 2
+document: Cours_6_Unsupervised
+document_dir: data_step01\Cours_6_Unsupervised
+page_end: 22
+page_start: 21
+source: data_step00/Cours_6_Unsupervised.pdf
+title: Cours_6_Unsupervised
+
+CONTENT:
+## T-SNE for dimension reduction
+
+Goal is mostly knowing whether data can be categorized (i.e. groups are not overlapping)
+
+Can still be used as a pre-processing method by changing the perplexity parameter for changing focus from local to global
+
+Transform data into 2 dimensional data for visualization
+
+Non-linear model
+
+Can completely change the overall data aspect
+
+With standard settings is a Local method, focused on respecting local differences. Looses general data aspect
+
+## Anomaly detection - One-class classification
+
+--------------------------------------------------------------------------------
+
