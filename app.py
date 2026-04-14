@@ -1,8 +1,6 @@
 import streamlit as st
-import json
 import os
 import re
-from pathlib import Path
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -20,8 +18,6 @@ load_dotenv()
 CHROMA_DIR = "./data_step03"
 EMBED_MODEL = "all-MiniLM-L6-v2"
 GEMINI_MODEL = "gemini-3-flash-preview"
-MAX_IMAGES_PER_SOURCE = 2
-MAX_TOTAL_SOURCE_IMAGES = 4
 
 # ─────────────────────────────────────────────
 #  INITIALISATION (cached — runs only once)
@@ -109,126 +105,26 @@ def get_message_text(message):
     return str(content)
 
 
-def replace_image_links_for_llm(text):
-    return re.sub(
-        r"!\[[^\]]*\]\(([^)]+)\)",
-        r"[Image associee disponible dans les sources: \1]",
-        text,
-    )
-
-
 def format_docs(docs):
-    return "\n\n".join(replace_image_links_for_llm(doc.page_content) for doc in docs)
-
-
-def extract_image_paths(doc):
-    manifest_images = extract_page_images(doc)
-    if manifest_images:
-        return manifest_images
-
-    document_dir = doc.metadata.get("document_dir")
-    if not document_dir:
-        return []
-
-    image_paths = []
-    for match in re.finditer(r"!\[[^\]]*\]\(([^)]+)\)", doc.page_content):
-        image_ref = match.group(1).strip()
-        image_path = Path(image_ref)
-        if not image_path.is_absolute():
-            image_path = Path(document_dir) / image_path
-        if image_path.exists():
-            image_paths.append(str(image_path))
-
-    return image_paths
-
-
-def extract_page_images(doc):
-    manifest_path = doc.metadata.get("images_manifest")
-    page_start = doc.metadata.get("page_start")
-    page_end = doc.metadata.get("page_end")
-    document_dir = doc.metadata.get("document_dir")
-
-    if not manifest_path or page_start is None or page_end is None or not document_dir:
-        return []
-
-    try:
-        page_start = int(page_start)
-        page_end = int(page_end)
-    except (TypeError, ValueError):
-        return []
-
-    manifest_file = Path(manifest_path)
-    if not manifest_file.exists():
-        return []
-
-    try:
-        manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return []
-
-    image_paths = []
-    for image_ref, info in manifest.items():
-        try:
-            page = int(info.get("page"))
-        except (AttributeError, TypeError, ValueError):
-            continue
-
-        if page_start <= page <= page_end:
-            image_path = Path(document_dir) / image_ref
-            if image_path.exists():
-                image_paths.append(str(image_path))
-
-    return image_paths
+    return "\n\n".join(doc.page_content for doc in docs)
 
 
 def format_source(doc):
     source = doc.metadata.get("source", "?")
-    page_start = doc.metadata.get("page_start")
-    page_end = doc.metadata.get("page_end")
     return {
         "name": os.path.basename(source),
-        "chunk_file": doc.metadata.get("chunk_file"),
-        "chunk_index": doc.metadata.get("chunk_index"),
-        "page_start": page_start,
-        "page_end": page_end,
-        "content": doc.page_content,
-        "images": extract_image_paths(doc),
     }
 
 
 def render_sources(sources):
-    rendered_image_count = 0
+    names = []
+    for src in sources:
+        name = src.get("name")
+        if name and name not in names:
+            names.append(name)
 
-    for index, src in enumerate(sources, start=1):
-        label = src["name"]
-        if src.get("chunk_index"):
-            label = f"{label} · chunk {src['chunk_index']}"
-        if src.get("page_start"):
-            if src.get("page_end") and src["page_end"] != src["page_start"]:
-                label = f"{label} · pages {src['page_start']}-{src['page_end']}"
-            else:
-                label = f"{label} · page {src['page_start']}"
-
-        st.markdown(f"**{index}. {label}**")
-
-        if src.get("chunk_file"):
-            st.caption(src["chunk_file"])
-
-        with st.expander("Voir le chunk"):
-            st.markdown(src.get("content", ""))
-
-        source_images = src.get("images", [])[:MAX_IMAGES_PER_SOURCE]
-        remaining_slots = MAX_TOTAL_SOURCE_IMAGES - rendered_image_count
-        if remaining_slots <= 0:
-            continue
-
-        for image_path in source_images[:remaining_slots]:
-            st.image(image_path, caption=Path(image_path).name)
-            rendered_image_count += 1
-
-        hidden_count = len(src.get("images", [])) - len(source_images)
-        if hidden_count > 0:
-            st.caption(f"{hidden_count} image(s) supplementaire(s) masquee(s) pour cette source.")
+    for name in names:
+        st.write(f"- {name}")
 
 
 # ─────────────────────────────────────────────
@@ -266,7 +162,7 @@ def route_and_answer(question: str, history: str):
             "Réponds en français en t'appuyant sur les résultats ci-dessus."
         )
         answer = get_message_text(llm.invoke(prompt))
-        sources = [{"name": "DuckDuckGo Search", "images": [], "content": search_text}]
+        sources = [{"name": "DuckDuckGo Search"}]
         return answer, "web", sources
 
     # ── CHAT ─────────────────────────────────────────────────────────────

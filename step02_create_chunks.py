@@ -24,7 +24,6 @@ LLM_REVIEW_MAX_CHARS = 6000
 LLM_CLEANUP_MAX_LINES = 140
 
 SOURCE_COMMENT_RE = re.compile(r"<!--\s*source_pdf:\s*(.*?)\s*-->")
-IMAGE_COMMENT_RE = re.compile(r"<!--\s*(image.*?)\s*-->", re.IGNORECASE | re.DOTALL)
 PAGE_MARKER_RE = re.compile(r"<!--\s*page:\s*(\d+)\s*-->")
 NOISE_PATTERNS = [
     "disclaimer",
@@ -35,6 +34,8 @@ NOISE_PATTERNS = [
     "date:",
     "all rights reserved",
 ]
+
+
 def get_source_pdf(markdown_text, markdown_path):
     match = SOURCE_COMMENT_RE.search(markdown_text)
     if match:
@@ -66,10 +67,12 @@ def choose_scope(paths, label):
 
 def clean_markdown_text(markdown_text):
     markdown_text = SOURCE_COMMENT_RE.sub("", markdown_text)
-    markdown_text = IMAGE_COMMENT_RE.sub(r"\n\n[Image: \1]\n\n", markdown_text)
     markdown_text = normalize_bullets_and_noise(markdown_text)
+    markdown_text = remove_table_of_contents_blocks(markdown_text)
     markdown_text = remove_repeated_lines(markdown_text)
+    markdown_text = remove_consecutive_duplicate_headings(markdown_text)
     markdown_text = merge_fragmented_short_lines(markdown_text)
+    markdown_text = normalize_blank_lines(markdown_text)
     return markdown_text.strip()
 
 
@@ -92,6 +95,51 @@ def normalize_bullets_and_noise(markdown_text):
     return "\n".join(cleaned_lines)
 
 
+def remove_table_of_contents_blocks(markdown_text):
+    lines = markdown_text.splitlines()
+    cleaned_lines = []
+    index = 0
+
+    while index < len(lines):
+        stripped = lines[index].strip()
+        normalized = stripped.lower().strip("# ").strip()
+
+        if normalized == "table of contents":
+            index += 1
+            while index < len(lines):
+                next_line = lines[index].strip()
+                next_normalized = next_line.lower().strip("# ").strip()
+
+                if PAGE_MARKER_RE.fullmatch(next_line):
+                    break
+                if next_line.startswith("## ") and next_normalized != "table of contents":
+                    break
+                if is_likely_toc_line(next_line):
+                    index += 1
+                    continue
+                if not next_line:
+                    index += 1
+                    continue
+                break
+            continue
+
+        cleaned_lines.append(lines[index])
+        index += 1
+
+    return "\n".join(cleaned_lines)
+
+
+def is_likely_toc_line(line):
+    stripped = line.strip()
+    if not stripped:
+        return True
+    if re.fullmatch(r"\|?[\s:\-\|0-9A-Za-z/&]+", stripped) and len(stripped) <= 90:
+        return True
+    if re.fullmatch(r"\|?[\s:\-\|]+", stripped):
+        return True
+    return False
+
+
 def remove_repeated_lines(markdown_text):
     seen = set()
     cleaned_lines = []
@@ -103,6 +151,29 @@ def remove_repeated_lines(markdown_text):
 
         if normalized:
             seen.add(normalized)
+        cleaned_lines.append(line)
+
+    return "\n".join(cleaned_lines)
+
+
+def normalize_heading(line):
+    return re.sub(r"\s+", " ", line.strip().lower())
+
+
+def remove_consecutive_duplicate_headings(markdown_text):
+    cleaned_lines = []
+    last_heading = None
+
+    for line in markdown_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            heading = normalize_heading(stripped)
+            if heading == last_heading:
+                continue
+            last_heading = heading
+        elif stripped:
+            last_heading = None
+
         cleaned_lines.append(line)
 
     return "\n".join(cleaned_lines)
@@ -149,6 +220,13 @@ def merge_fragmented_short_lines(markdown_text):
     return "\n".join(merged_lines)
 
 
+def normalize_blank_lines(markdown_text):
+    markdown_text = re.sub(r"[ \t]+\n", "\n", markdown_text)
+    markdown_text = re.sub(r"\n[ \t]+", "\n", markdown_text)
+    markdown_text = re.sub(r"\n{3,}", "\n\n", markdown_text)
+    return "\n".join(line.rstrip() for line in markdown_text.splitlines())
+
+
 def normalize_repeated_line(line):
     normalized = re.sub(r"\s+", " ", line).strip().lower()
     if not normalized:
@@ -178,7 +256,6 @@ def load_markdown_documents(markdown_paths):
                 page_content=markdown_text,
                 metadata={
                     "auteur du cours": get_course_author(markdown_path.parent.name),
-                    "images_manifest": str(markdown_path.parent / "images_manifest.json"),
                     "source": source_pdf,
                     "document_dir": str(markdown_path.parent),
                     "title": markdown_path.parent.name,
@@ -336,8 +413,8 @@ Tu recois un chunk Markdown extrait automatiquement d'un PDF.
 Decide s'il faut le garder pour l'indexation.
 
 Garde le chunk s'il contient une notion de cours, une definition, une explication,
-une formule utile, une methode, un exemple, un tableau interpretable, une reference
-a une image utile, ou un contenu qui peut aider a repondre a une question d'etudiant.
+une formule utile, une methode, un exemple, un tableau interpretable, ou un contenu
+qui peut aider a repondre a une question d'etudiant.
 
 Rejette le chunk s'il contient surtout :
 - disclaimer, auteur, date, copyright
@@ -391,7 +468,7 @@ def get_chunk_pages(text):
 
 
 def strip_page_markers(text):
-    return PAGE_MARKER_RE.sub("", text).strip()
+    return normalize_blank_lines(PAGE_MARKER_RE.sub("", text)).strip()
 
 
 def write_chunk_files(chunks):
@@ -428,7 +505,7 @@ def write_chunk_files(chunks):
         try:
             cleaned_text, cleanup_reason = cleanup_chunk_with_llm(llm, chunk)
             if cleaned_text:
-                chunk.page_content = cleaned_text
+                chunk.page_content = normalize_blank_lines(cleaned_text)
             keep, llm_reason = review_chunk_with_llm(llm, chunk)
             llm_reviewed_count += 1
             llm_reason = f"cleanup: {cleanup_reason}; review: {llm_reason}"
@@ -448,6 +525,7 @@ def write_chunk_files(chunks):
         chunk_index = counters_by_title[title]
 
         chunk.metadata["chunk_index"] = chunk_index
+        chunk.page_content = normalize_blank_lines(chunk.page_content)
         chunk_path = document_dir / f"chunk_{chunk_index:04d}.md"
         chunk_path.write_text(
             f"{format_metadata(chunk.metadata)}\n\n{chunk.page_content.strip()}\n",
