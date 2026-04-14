@@ -4,7 +4,7 @@ Total chunks: 43
 ================================================================================
 
 CHUNK 1/43
-ID: 5c5802bf-63db-47cc-abad-2c64d8377406
+ID: d5b6905f-106e-42e7-bdd1-3ae5849e3811
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0001.md
@@ -108,7 +108,7 @@ An appropriately adjusted learning rate typically results in a smooth and steady
 --------------------------------------------------------------------------------
 
 CHUNK 2/43
-ID: 2912c226-4088-45ba-bb54-c5a91bfd07da
+ID: b15234be-9f95-47e9-bcca-a0f1db54ba56
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0002.md
@@ -192,7 +192,7 @@ CNNs for Images and RNNs for Sequences
 --------------------------------------------------------------------------------
 
 CHUNK 3/43
-ID: e8c6de3c-ad41-4517-a4f8-2e00d91bb91f
+ID: 6503b133-8863-4b63-bf9d-147d0254e1c1
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0003.md
@@ -268,7 +268,7 @@ They can capture long-range dependencies between elements in the sequence.
 --------------------------------------------------------------------------------
 
 CHUNK 4/43
-ID: 70d0300e-ef93-4282-8d73-78210fab5f81
+ID: 41cf38eb-e273-4979-bc34-5915c677398e
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\01_lecture_intro_to_deep_learning\chunk_0004.md
@@ -354,7 +354,7 @@ The Science of Deep Learning by Iddo Drori (2022)
 --------------------------------------------------------------------------------
 
 CHUNK 5/43
-ID: 00b336cb-88de-4394-a58e-d91f0d1ad676
+ID: c39176a1-b1c9-419d-8b81-29fdd137a331
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\02_lecture_nlp\chunk_0001.md
@@ -474,7 +474,7 @@ Predictions
 --------------------------------------------------------------------------------
 
 CHUNK 6/43
-ID: db124b05-1e5e-439e-be42-5a91d63dd661
+ID: 38dd1908-9c57-43a9-b76b-93511ec01c6e
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\02_lecture_nlp\chunk_0002.md
@@ -590,7 +590,7 @@ Continual Innovation and Research
 --------------------------------------------------------------------------------
 
 CHUNK 7/43
-ID: ebc95edb-ff90-4d4c-abd7-63424446862c
+ID: c7f5a871-b4d3-470e-888c-699887b5e2f7
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\02_lecture_nlp\chunk_0003.md
@@ -682,7 +682,7 @@ Generalization of both Euclidean distance (when p=2) and Manhattan distance (whe
 --------------------------------------------------------------------------------
 
 CHUNK 8/43
-ID: 0480c0d9-a141-4942-a6a1-9cae0d85fb2e
+ID: 06abefa4-04a4-4a7f-b7fd-7fe2d2d2bd27
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\02_lecture_nlp\chunk_0004.md
@@ -782,7 +782,7 @@ Enhanced Semantic Representations
 --------------------------------------------------------------------------------
 
 CHUNK 9/43
-ID: 3eaf8070-c949-47c6-a5fd-7364bad3d265
+ID: 980afd11-ac74-46c1-a07d-3eaab8a9371f
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\02_lecture_nlp\chunk_0005.md
@@ -856,7 +856,7 @@ Python Natural Language Processing, by Jalaj Thanaki (2019)
 --------------------------------------------------------------------------------
 
 CHUNK 10/43
-ID: 0313dc80-35ec-4225-8d6f-4813f992b704
+ID: 7d73efe4-6a29-4ca0-88fa-8f2eb9c707d2
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\03_lecture_time_series\chunk_0001.md
@@ -1000,7 +1000,7 @@ A stationary time series is characterized by a consistent underlying system, exh
 --------------------------------------------------------------------------------
 
 CHUNK 11/43
-ID: 3e48d178-0765-4e00-8374-1d109521faab
+ID: e3605a77-c2a1-45a4-af75-e19fe6b3be18
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\03_lecture_time_series\chunk_0002.md
@@ -1080,7 +1080,7 @@ ADF test is commonly used in conjunction with other methods to confirm the stati
 --------------------------------------------------------------------------------
 
 CHUNK 12/43
-ID: 144019a3-3470-4c06-b1d3-779552a7ae88
+ID: aba86333-2f1f-4424-8356-19abd9a8cc6b
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\03_lecture_time_series\chunk_0003.md
@@ -1160,7 +1160,7 @@ Suppose we have produced the PACF plot displayed on the right.
 --------------------------------------------------------------------------------
 
 CHUNK 13/43
-ID: 4f08c02c-587b-4641-9cec-c4058231518b
+ID: f116245a-1d0b-403a-8ad9-c4c1cc84b542
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\03_lecture_time_series\chunk_0004.md
@@ -1246,7 +1246,7 @@ Differencing is a technique used in time series analysis to transform a non-stat
 --------------------------------------------------------------------------------
 
 CHUNK 14/43
-ID: 4f2ad2a9-4edb-49da-99cb-dfd9c36df469
+ID: 19116cb2-a02b-4f7d-afbd-f82e3b47c522
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\03_lecture_time_series\chunk_0005.md
@@ -1326,7 +1326,7 @@ This step convert the time series forecasting challenge into a supervised learni
 --------------------------------------------------------------------------------
 
 CHUNK 15/43
-ID: cf324291-8b85-4a59-a41c-0e3236d3c9e6
+ID: a59d756a-0ece-47c5-b31d-864cee1160d0
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\03_lecture_time_series\chunk_0006.md
@@ -1420,7 +1420,7 @@ e.g. video classification
 --------------------------------------------------------------------------------
 
 CHUNK 16/43
-ID: 78bc1696-ed29-4def-9e0f-ea3e0417920c
+ID: dc92445c-5be5-44a0-8969-2fe5c7373ece
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\03_lecture_time_series\chunk_0007.md
@@ -1482,7 +1482,7 @@ These gates allow the models to selectively remember or forget information over 
 --------------------------------------------------------------------------------
 
 CHUNK 17/43
-ID: 445e9e22-6351-46bf-9b5e-cb8f6adb1615
+ID: 473d317e-db57-4df5-b534-e570ce8a88f8
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0001.md
@@ -1608,7 +1608,7 @@ Customer Service and Personalization
 --------------------------------------------------------------------------------
 
 CHUNK 18/43
-ID: 8c32030b-8899-428e-9ffa-4763a2901048
+ID: 6ef51361-66cd-4989-ae2e-223284e4a708
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0002.md
@@ -1712,7 +1712,7 @@ Examples: LIME and SHAP (explained in the next slides).
 --------------------------------------------------------------------------------
 
 CHUNK 19/43
-ID: 73fb48f8-2200-4f69-8ad1-13731b3abbda
+ID: b33e2a3a-1c02-4b0c-a3ee-589a47794c72
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0003.md
@@ -1776,7 +1776,7 @@ Techniques to assess the contribution or importance of input features in making 
 --------------------------------------------------------------------------------
 
 CHUNK 20/43
-ID: fcc6324a-e9f9-4fa2-b165-7e49403b9b10
+ID: 927561bc-bc5c-4dab-936a-791facf75c91
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0004.md
@@ -1852,7 +1852,7 @@ CONTENT:
 --------------------------------------------------------------------------------
 
 CHUNK 21/43
-ID: 12bf3648-077a-4b12-b089-99b1a7b84d18
+ID: 6dcfb857-684d-487a-8387-4eeb4567d0bc
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0005.md
@@ -1927,7 +1927,7 @@ Advanced Approaches
 --------------------------------------------------------------------------------
 
 CHUNK 22/43
-ID: 83126a72-4dbc-4e5d-998d-b682b3967dd5
+ID: 34ed86f1-0eeb-4f8f-ad92-e534fa3865d5
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0006.md
@@ -1973,7 +1973,7 @@ Model-agnostic method for explaining the predictions of deep learning models. It
 --------------------------------------------------------------------------------
 
 CHUNK 23/43
-ID: e0cdda10-209d-4bb0-982d-e120f20423de
+ID: 60f3e1db-af1a-4b88-8c25-0d8741de52e3
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0007.md
@@ -2053,7 +2053,7 @@ Likelihood:0.68
 --------------------------------------------------------------------------------
 
 CHUNK 24/43
-ID: ce5197ad-ef43-4ad8-a6dc-a7a5e7210fd1
+ID: 1de7900e-291b-424c-8ff6-aed09112e323
 METADATA:
 auteur du cours: Lina Faik
 chunk_file: data_step02\04_lecture_ml_interpretability_explainability\chunk_0008.md
@@ -2095,7 +2095,7 @@ Building Machine Learning Powered Applications: Going from Idea to Product, Emma
 --------------------------------------------------------------------------------
 
 CHUNK 25/43
-ID: f8cee4f5-925d-463f-9925-90369d13c86d
+ID: e3c1a225-6ac8-413e-9c3d-6f0a3a188d98
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_1\chunk_0001.md
@@ -2289,7 +2289,7 @@ Déduit automatiquement le nombre de groupes. Contrairement au k-means et GMM
 --------------------------------------------------------------------------------
 
 CHUNK 26/43
-ID: 5380f825-84ca-428f-9c5d-a3211fca07c8
+ID: 99dc9861-f80a-417d-8966-06712142c727
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_1\chunk_0002.md
@@ -2405,7 +2405,7 @@ GANs
 --------------------------------------------------------------------------------
 
 CHUNK 27/43
-ID: bff5129e-ccb9-47eb-8e75-1b3a722ca85e
+ID: 40623dcf-1c9a-4b15-ae26-d7ff333090f6
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_2\chunk_0001.md
@@ -2653,7 +2653,7 @@ Focus sur les défauts de paiements (classe minoritaire)
 --------------------------------------------------------------------------------
 
 CHUNK 28/43
-ID: 64a66509-c48f-4c0d-b5fe-9861b166ac26
+ID: a214f8da-a4cb-41d2-9fca-bf2f86e99d10
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_2\chunk_0002.md
@@ -2753,7 +2753,7 @@ Définir le degré de polynome idéal
 --------------------------------------------------------------------------------
 
 CHUNK 29/43
-ID: be41f079-683a-4173-a449-9c0b70f3af27
+ID: 98c953e8-554d-42e2-b7aa-e097cdc25d23
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_4_Hyperparameter_tunning\chunk_0001.md
@@ -2865,7 +2865,7 @@ Helps identify bias, underfitting, or systematic errors.
 --------------------------------------------------------------------------------
 
 CHUNK 30/43
-ID: 5da6df1c-da6e-45f7-981d-12c9d4364d95
+ID: 9283919b-c8c9-47be-a135-e0f1f4c438f8
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_4_Hyperparameter_tunning\chunk_0002.md
@@ -2907,7 +2907,7 @@ Multicollinearity: Variance Inflation Factor (VIF) check.
 --------------------------------------------------------------------------------
 
 CHUNK 31/43
-ID: 2c8e46a4-ef88-4eb5-81e9-62d5b85c10f6
+ID: dffe7896-0990-4756-9a11-454dc17a27d6
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_5.1_Random_forests\chunk_0001.md
@@ -3041,7 +3041,7 @@ Data Requirements: Performs well with limited data by combining weak signals int
 --------------------------------------------------------------------------------
 
 CHUNK 32/43
-ID: ac79015d-3dbb-4d69-8328-a4a235cfca2e
+ID: 76c9b392-df06-4608-b064-238ba499bafe
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_5.1_Random_forests\chunk_0002.md
@@ -3112,7 +3112,7 @@ Takeaway: RF is powerful but often replaced by simpler or more efficient models 
 --------------------------------------------------------------------------------
 
 CHUNK 33/43
-ID: 552e84fd-aab7-4390-b12f-fa7a933206d2
+ID: a57ecb26-ecf9-4129-a445-bf0ad5d4ce71
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_5.2_Boosting\chunk_0001.md
@@ -3261,7 +3261,7 @@ This ensures that only strong models influence future learning.
 --------------------------------------------------------------------------------
 
 CHUNK 34/43
-ID: 9f12611e-aab0-4f92-afd1-f3319b80d723
+ID: 971bb39e-094c-4032-a437-aaacfa4e14f0
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_5.2_Boosting\chunk_0002.md
@@ -3393,7 +3393,7 @@ Generally achieves higher predictive accuracy, especially for complex datasets. 
 --------------------------------------------------------------------------------
 
 CHUNK 35/43
-ID: a5284006-c3e1-4c23-a85f-aac78cc537dd
+ID: 2bc4ef94-b1de-4ef7-8cc5-093c44a2e391
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_5.2_Boosting\chunk_0003.md
@@ -3497,7 +3497,7 @@ Second-order derivative (Hessian):
 --------------------------------------------------------------------------------
 
 CHUNK 36/43
-ID: b1a2035a-a573-4416-bcdb-6eca2c59b1a9
+ID: 73335e55-d3d5-4159-950d-f7728cef6f5d
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_5.2_Boosting\chunk_0004.md
@@ -3588,7 +3588,7 @@ Convert to class labels using a threshold (e.g., 0.5):
 --------------------------------------------------------------------------------
 
 CHUNK 37/43
-ID: 24dc1918-7c20-4d50-8130-55be3d230ef0
+ID: 54a33449-2685-45eb-9db1-0fa92002fb39
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_5.3_Boucle_amelioration\chunk_0001.md
@@ -3720,7 +3720,7 @@ Ethique : sexe, contrôle continu vie privée (big brother)
 --------------------------------------------------------------------------------
 
 CHUNK 38/43
-ID: cf257969-ba82-40a5-8d25-53685035dd88
+ID: 386af2f5-4222-4c45-85de-4f71187430c7
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_6.2_Hierarchical_clustering\chunk_0001.md
@@ -3856,7 +3856,7 @@ Sensitive to outliers.
 --------------------------------------------------------------------------------
 
 CHUNK 39/43
-ID: 93d71fe6-2ed6-40ba-b547-91edc23ca22f
+ID: 3e710e38-1212-4fc4-a096-d13ed62aa84c
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_6.2_Hierarchical_clustering\chunk_0002.md
@@ -3926,7 +3926,7 @@ Compare and analyze the results.
 --------------------------------------------------------------------------------
 
 CHUNK 40/43
-ID: ffd826a8-c84e-43cf-8b18-57d64adde8c2
+ID: f324d97f-4686-4ec7-8c60-0623135b4668
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_6.3_Dbscan\chunk_0001.md
@@ -4049,7 +4049,7 @@ Recommend a retraining periodicity.
 --------------------------------------------------------------------------------
 
 CHUNK 41/43
-ID: 17c15698-6680-4237-ba25-c5d00c7e711d
+ID: da500a9c-cf8c-43c1-ac76-feb0b931b40f
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_6.4_Best_practices\chunk_0001.md
@@ -4149,7 +4149,7 @@ The best models are not just performant-they are sustainable, interpretable, and
 --------------------------------------------------------------------------------
 
 CHUNK 42/43
-ID: 121cac43-2a63-4262-9f8d-2ad6ff14e751
+ID: 50d2d302-f31c-4ab3-978e-43b8d4e4cda5
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_6_Unsupervised\chunk_0001.md
@@ -4315,7 +4315,7 @@ Requires to standardize / normalize data
 --------------------------------------------------------------------------------
 
 CHUNK 43/43
-ID: ecbd9f89-9f5b-43e7-9256-70ef34caf0d3
+ID: a2c5e081-526b-4b99-be39-4b49df023c40
 METADATA:
 auteur du cours: Alexis Bogroff
 chunk_file: data_step02\Cours_6_Unsupervised\chunk_0002.md
