@@ -10,6 +10,9 @@ from langchain_community.tools import DuckDuckGoSearchRun
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
+import requests
+from bs4 import BeautifulSoup
+from langchain.tools import tool
 
 load_dotenv()
 
@@ -66,10 +69,11 @@ def build_components():
     router_prompt = PromptTemplate(
         input_variables=["question"],
         template=(
-            "Tu es un routeur pour un assistant académique. "
-            "Réponds par UN SEUL mot : rag | web | chat\n\n"
+            "Tu es le cerveau d'un assistant académique. Décide de la meilleure source.\n\n"
+            "Réponds par UN SEUL mot : \n"
+            "- calendar : question sur une DATE, un RENDU, ou un COURS spécifique (ex: 'quand est le prochain cours ?')\n"
             "- rag   : question sur contenu de cours / documents internes\n"
-            "- web   : question nécessitant des infos récentes ou externes\n"
+            "- web   : question sur un sujet externe ou inconnu\n"
             "- chat  : salutation ou conversation générale\n\n"
             "Question : {question}\nDécision :"
         ),
@@ -81,6 +85,40 @@ def build_components():
 
 llm, retriever, rag_answer_chain, web_search, router_chain = build_components()
 
+
+#-----------------------------------------------------
+#TOOL -  CALENDAR
+#---------------------------------
+
+@tool
+
+def consult_school_calendar(query: str):
+    """
+    Consulte le calendrier académique DUSDA. 
+    Version optimisée pour inclure toute l'année (Mars, Avril, Mai).
+    """
+    url = "https://dafniskra.github.io/DUSDA/cal2.html"
+    try:
+        response = requests.get(url, timeout=10)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # 1. REMOVE LINKS: We don't need the URLs, just the words.
+        # This saves thousands of characters!
+        for a in soup.find_all('a'):
+            a.unwrap() # Keeps the text inside the link but removes the URL
+
+        # 2. Clean up noise
+        for element in soup(["script", "style", "nav", "footer"]):
+            element.decompose()
+            
+        # 3. Get text with clear separators
+        text = soup.get_text(separator=' | ', strip=True)
+        
+        # 4. INCREASE LIMIT: Gemini 1.5 Flash has a huge brain. 
+        # We can safely send 30,000 characters now.
+        return text[:30000] 
+    except Exception as e:
+        return f"Erreur lors de la lecture du calendrier : {e}"
 
 # ─────────────────────────────────────────────
 #  HELPERS — CHAT
@@ -96,11 +134,40 @@ def build_history_text(messages: list, n_last: int = 6) -> str:
 
 
 def route_and_answer(question: str, history: str):
+    # 1. Decide the route
     raw_route = router_chain.invoke({"question": question}).strip().lower()
-    route = "rag" if "rag" in raw_route else ("web" if "web" in raw_route else "chat")
+    
+    # 2. Handle Calendar (Live Scraper)
+    if "calendar" in raw_route:
+        with st.spinner("📅 Consultation du calendrier..."):
+            calendar_data = consult_school_calendar.invoke(question)
+            prompt = (
+                f"Données du calendrier : {calendar_data}\n\n"
+                f"Question : {question}\n"
+                "Réponds avec précision (Date, Heure, Matière). Si absent, dis-le."
+            )
+            # Use .content directly to avoid needing the helper function
+            answer = llm.invoke(prompt).content
+            return answer, "calendar", [{"name": "Calendrier GitHub", "page": None}]
 
-    if route == "rag":
+    # 3. Handle RAG with Web Fallback
+    if "rag" in raw_route or "web" in raw_route:
         docs = retriever.invoke(question)
+        
+        # FALLBACK: If no documents are found, force 'web' route
+        if not docs or "web" in raw_route:
+            with st.spinner("🌐 Recherche sur le web..."):
+                search_text = web_search.invoke(question)
+                prompt = (
+                    f"Résultats web :\n{search_text}\n\n"
+                    f"Historique :\n{history}\n\n"
+                    f"Question : {question}\n"
+                    "Réponds en français de manière pédagogique."
+                )
+                answer = llm.invoke(prompt).content
+                return answer, "web", [{"name": "DuckDuckGo Search", "page": None}]
+        
+        # Normal RAG if docs were found
         answer = rag_answer_chain.invoke({"question": question})
         sources = [
             {
@@ -111,23 +178,8 @@ def route_and_answer(question: str, history: str):
         ]
         return answer, "rag", sources
 
-    if route == "web":
-        search_text = web_search.invoke(question)
-        prompt = (
-            f"Résultats de recherche web :\n\n{search_text}\n\n"
-            f"Conversation précédente :\n{history}\n\n"
-            f"Question : {question}\n\n"
-            "Réponds en français en t'appuyant sur les résultats ci-dessus."
-        )
-        answer = llm.invoke(prompt).content
-        sources = [{"name": "DuckDuckGo Search", "page": None}]
-        return answer, "web", sources
-
-    prompt = (
-        "Tu es un assistant académique sympathique.\n"
-        f"Conversation précédente :\n{history}\n\n"
-        f"Utilisateur : {question}\nAssistant :"
-    )
+    # 4. Handle Chat (Salutations)
+    prompt = f"Tu es un assistant académique. Historique:\n{history}\nUtilisateur: {question}"
     answer = llm.invoke(prompt).content
     return answer, "chat", None
 
