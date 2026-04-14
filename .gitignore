@@ -4,3 +4,4 @@ chunks_export.txt
 venv/
 __pycache__/
 AGENTS.md
+chroma_db/
