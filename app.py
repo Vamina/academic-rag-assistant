@@ -1,327 +1,356 @@
-import os
 import streamlit as st
+import json
+import os
+import re
+from pathlib import Path
 from dotenv import load_dotenv
-
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_classic.chains import RetrievalQA
+from langchain_community.tools import DuckDuckGoSearchRun
+from langchain_core.prompts import PromptTemplate
+from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 
+# ─────────────────────────────────────────────
+#  CONFIGURATION
+# ─────────────────────────────────────────────
 
-# -----------------------------
-# Page config
-# -----------------------------
-st.set_page_config(
-    page_title="Academic Assistant",
-    page_icon="🎓",
-    layout="wide"
-)
+CHROMA_DIR = "./data_step03"
+EMBED_MODEL = "all-MiniLM-L6-v2"
+GEMINI_MODEL = "gemini-3-flash-preview"
+MAX_IMAGES_PER_SOURCE = 2
+MAX_TOTAL_SOURCE_IMAGES = 4
 
+# ─────────────────────────────────────────────
+#  INITIALISATION (cached — runs only once)
+# ─────────────────────────────────────────────
 
-# -----------------------------
-# Custom CSS
-# -----------------------------
-st.markdown(
-    """
-    <style>
-        .main-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 0.2rem;
-        }
+@st.cache_resource(show_spinner="Chargement de l'assistant…")
+def build_components():
+    # Embeddings & Vector Store
+    embeddings = HuggingFaceEmbeddings(model_name=EMBED_MODEL)
+    vector_db = Chroma(persist_directory=CHROMA_DIR, embedding_function=embeddings)
+    retriever = vector_db.as_retriever(search_kwargs={"k": 3})
 
-        .subtitle {
-            color: #9ca3af;
-            margin-bottom: 1.2rem;
-        }
-
-        .small-muted {
-            color: #9ca3af;
-            font-size: 0.9rem;
-            opacity: 0.85;
-        }
-
-        .example-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.6rem;
-        }
-
-        section[data-testid="stSidebar"] {
-            background-color: #111827;
-        }
-
-        div[data-testid="stMetric"] {
-            background-color: rgba(255,255,255,0.03);
-            padding: 0.8rem;
-            border-radius: 12px;
-        }
-
-        .welcome-box {
-            padding: 1rem 1.2rem;
-            border-radius: 14px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            margin-bottom: 1rem;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
-
-
-# -----------------------------
-# RAG initialization
-# -----------------------------
-@st.cache_resource
-def initialize_rag(k_value: int, temperature_value: float):
-    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-
-    vector_db = Chroma(
-        persist_directory="./chroma_db",
-        embedding_function=embeddings
-    )
-
+    # LLM
     llm = ChatGoogleGenerativeAI(
-        model="gemini-3-flash-preview",
+        model=GEMINI_MODEL,
         google_api_key=os.getenv("GOOGLE_API_KEY"),
-        temperature=temperature_value
+        temperature=0.3,
     )
 
-    qa_chain = RetrievalQA.from_chain_type(
-        llm=llm,
-        chain_type="stuff",
-        retriever=vector_db.as_retriever(search_kwargs={"k": k_value}),
-        return_source_documents=True
+    # ── RAG chain (LCEL) ─────────────────────────────────────────────────
+    rag_prompt = PromptTemplate(
+        input_variables=["context", "question"],
+        template=(
+            "Tu es un assistant pédagogique. Utilise uniquement les extraits "
+            "ci-dessous pour répondre à la question. Si tu ne trouves pas la "
+            "réponse dans les extraits, dis-le clairement.\n\n"
+            "Extraits du corpus :\n{context}\n\n"
+            "Question : {question}\n\nRéponse détaillée :"
+        ),
     )
 
-    return qa_chain
+    rag_answer_chain = rag_prompt | llm | StrOutputParser()
 
+    # ── Web search — DuckDuckGo (gratuit, sans clé) ──────────────────────
+    web_search = DuckDuckGoSearchRun()
 
-@st.cache_resource
-def get_vector_db():
-    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-    vector_db = Chroma(
-        persist_directory="./chroma_db",
-        embedding_function=embeddings
+    # ── Router ───────────────────────────────────────────────────────────
+    router_prompt = PromptTemplate(
+        input_variables=["question"],
+        template=(
+            "Tu es un routeur pour un assistant académique. "
+            "Réponds par UN SEUL mot : rag | web | chat\n\n"
+            "- rag   : question sur contenu de cours / documents internes\n"
+            "- web   : question nécessitant des infos récentes ou externes\n"
+            "- chat  : salutation ou conversation générale\n\n"
+            "Question : {question}\nDécision :"
+        ),
     )
-    return vector_db
+    router_chain = router_prompt | llm | StrOutputParser()
+
+    return llm, retriever, rag_answer_chain, web_search, router_chain
 
 
-def get_chunk_count():
+llm, retriever, rag_answer_chain, web_search, router_chain = build_components()
+
+
+# ─────────────────────────────────────────────
+#  HELPERS
+# ─────────────────────────────────────────────
+
+def build_history_text(messages: list, n_last: int = 6) -> str:
+    """Return the last n exchanges as plain text for prompt injection."""
+    recent = messages[-(n_last * 2):]
+    lines = []
+    for m in recent:
+        role = "Utilisateur" if m["role"] == "user" else "Assistant"
+        lines.append(f"{role}: {m['content']}")
+    return "\n".join(lines)
+
+
+def get_message_text(message):
+    content = message.content
+    if isinstance(content, str):
+        return content
+
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            if isinstance(item, dict) and item.get("type") == "text":
+                parts.append(item.get("text", ""))
+            else:
+                parts.append(str(item))
+        return "\n".join(part for part in parts if part)
+
+    return str(content)
+
+
+def replace_image_links_for_llm(text):
+    return re.sub(
+        r"!\[[^\]]*\]\(([^)]+)\)",
+        r"[Image associee disponible dans les sources: \1]",
+        text,
+    )
+
+
+def format_docs(docs):
+    return "\n\n".join(replace_image_links_for_llm(doc.page_content) for doc in docs)
+
+
+def extract_image_paths(doc):
+    manifest_images = extract_page_images(doc)
+    if manifest_images:
+        return manifest_images
+
+    document_dir = doc.metadata.get("document_dir")
+    if not document_dir:
+        return []
+
+    image_paths = []
+    for match in re.finditer(r"!\[[^\]]*\]\(([^)]+)\)", doc.page_content):
+        image_ref = match.group(1).strip()
+        image_path = Path(image_ref)
+        if not image_path.is_absolute():
+            image_path = Path(document_dir) / image_path
+        if image_path.exists():
+            image_paths.append(str(image_path))
+
+    return image_paths
+
+
+def extract_page_images(doc):
+    manifest_path = doc.metadata.get("images_manifest")
+    page_start = doc.metadata.get("page_start")
+    page_end = doc.metadata.get("page_end")
+    document_dir = doc.metadata.get("document_dir")
+
+    if not manifest_path or page_start is None or page_end is None or not document_dir:
+        return []
+
     try:
-        vector_db = get_vector_db()
-        data = vector_db.get()
-        return len(data["ids"])
-    except Exception:
-        return "N/A"
+        page_start = int(page_start)
+        page_end = int(page_end)
+    except (TypeError, ValueError):
+        return []
+
+    manifest_file = Path(manifest_path)
+    if not manifest_file.exists():
+        return []
+
+    try:
+        manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+
+    image_paths = []
+    for image_ref, info in manifest.items():
+        try:
+            page = int(info.get("page"))
+        except (AttributeError, TypeError, ValueError):
+            continue
+
+        if page_start <= page <= page_end:
+            image_path = Path(document_dir) / image_ref
+            if image_path.exists():
+                image_paths.append(str(image_path))
+
+    return image_paths
 
 
-# -----------------------------
-# Helpers
-# -----------------------------
-def build_chain():
-    st.session_state.qa_chain = initialize_rag(
-        st.session_state.k_value,
-        st.session_state.temperature_value
-    )
+def format_source(doc):
+    source = doc.metadata.get("source", "?")
+    page_start = doc.metadata.get("page_start")
+    page_end = doc.metadata.get("page_end")
+    return {
+        "name": os.path.basename(source),
+        "chunk_file": doc.metadata.get("chunk_file"),
+        "chunk_index": doc.metadata.get("chunk_index"),
+        "page_start": page_start,
+        "page_end": page_end,
+        "content": doc.page_content,
+        "images": extract_image_paths(doc),
+    }
 
 
-def format_sources_for_history(sources):
-    formatted_sources = []
-    for doc in sources:
-        formatted_sources.append(
+def render_sources(sources):
+    rendered_image_count = 0
+
+    for index, src in enumerate(sources, start=1):
+        label = src["name"]
+        if src.get("chunk_index"):
+            label = f"{label} · chunk {src['chunk_index']}"
+        if src.get("page_start"):
+            if src.get("page_end") and src["page_end"] != src["page_start"]:
+                label = f"{label} · pages {src['page_start']}-{src['page_end']}"
+            else:
+                label = f"{label} · page {src['page_start']}"
+
+        st.markdown(f"**{index}. {label}**")
+
+        if src.get("chunk_file"):
+            st.caption(src["chunk_file"])
+
+        with st.expander("Voir le chunk"):
+            st.markdown(src.get("content", ""))
+
+        source_images = src.get("images", [])[:MAX_IMAGES_PER_SOURCE]
+        remaining_slots = MAX_TOTAL_SOURCE_IMAGES - rendered_image_count
+        if remaining_slots <= 0:
+            continue
+
+        for image_path in source_images[:remaining_slots]:
+            st.image(image_path, caption=Path(image_path).name)
+            rendered_image_count += 1
+
+        hidden_count = len(src.get("images", [])) - len(source_images)
+        if hidden_count > 0:
+            st.caption(f"{hidden_count} image(s) supplementaire(s) masquee(s) pour cette source.")
+
+
+# ─────────────────────────────────────────────
+#  ROUTING & ANSWERING
+# ─────────────────────────────────────────────
+
+def route_and_answer(question: str, history: str):
+    """
+    Returns (answer: str, route: str, sources: list | None)
+      route   → "rag" | "web" | "chat"
+      sources → list of {"name": str, "page": str|int|None}  or None
+    """
+    raw_route = router_chain.invoke({"question": question}).strip().lower()
+    route = "rag" if "rag" in raw_route else ("web" if "web" in raw_route else "chat")
+
+    # ── RAG ──────────────────────────────────────────────────────────────
+    if route == "rag":
+        docs = retriever.invoke(question)
+        answer = rag_answer_chain.invoke(
             {
-                "source": os.path.basename(doc.metadata.get("source", "unknown source")),
-                "page": doc.metadata.get("page", "N/A"),
+                "context": format_docs(docs),
+                "question": question,
             }
         )
-    return formatted_sources
+        sources = [format_source(doc) for doc in docs]
+        return answer, "rag", sources
 
+    # ── WEB ──────────────────────────────────────────────────────────────
+    if route == "web":
+        search_text = web_search.invoke(question)
+        prompt = (
+            f"Résultats de recherche web :\n\n{search_text}\n\n"
+            f"Conversation précédente :\n{history}\n\n"
+            f"Question : {question}\n\n"
+            "Réponds en français en t'appuyant sur les résultats ci-dessus."
+        )
+        answer = get_message_text(llm.invoke(prompt))
+        sources = [{"name": "DuckDuckGo Search", "images": [], "content": search_text}]
+        return answer, "web", sources
 
-def ask_question(user_prompt: str):
-    st.session_state.messages.append(
-        {"role": "user", "content": user_prompt}
+    # ── CHAT ─────────────────────────────────────────────────────────────
+    prompt = (
+        "Tu es un assistant académique sympathique.\n"
+        f"Conversation précédente :\n{history}\n\n"
+        f"Utilisateur : {question}\nAssistant :"
     )
-
-    with st.chat_message("user"):
-        st.markdown(user_prompt)
-
-    with st.chat_message("assistant"):
-        with st.spinner("Searching your course material..."):
-            try:
-                response = st.session_state.qa_chain.invoke({"query": user_prompt})
-                answer = response["result"]
-                sources = response.get("source_documents", [])
-
-                st.markdown(answer)
-
-                if sources:
-                    with st.expander("📚 Sources", expanded=False):
-                        seen = set()
-                        for doc in sources:
-                            source_name = os.path.basename(doc.metadata.get("source", "unknown source"))
-                            page = doc.metadata.get("page", "N/A")
-                            key = (source_name, page)
-
-                            if key not in seen:
-                                seen.add(key)
-                                st.markdown(
-                                    f"<span class='small-muted'>• {source_name} — page {page}</span>",
-                                    unsafe_allow_html=True
-                                )
-
-                st.session_state.messages.append(
-                    {
-                        "role": "assistant",
-                        "content": answer,
-                        "sources": format_sources_for_history(sources)
-                    }
-                )
-
-            except Exception as e:
-                st.error(f"Error while generating the answer: {e}")
+    answer = get_message_text(llm.invoke(prompt))
+    return answer, "chat", None
 
 
-# -----------------------------
-# Session state
-# -----------------------------
+# ─────────────────────────────────────────────
+#  UI
+# ─────────────────────────────────────────────
+
+st.set_page_config(page_title="Assistant Académique", page_icon="🎓", layout="centered")
+st.title("🎓 Assistant Académique")
+st.caption("Pose une question de cours, demande une recherche web, ou discute librement.")
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-if "k_value" not in st.session_state:
-    st.session_state.k_value = 3
+ICONS = {"rag": "📚 Corpus", "web": "🌐 Web", "chat": "💬 Chat"}
 
-if "temperature_value" not in st.session_state:
-    st.session_state.temperature_value = 0.3
-
-if "qa_chain" not in st.session_state:
-    build_chain()
-
-
-# -----------------------------
-# Sidebar
-# -----------------------------
+# ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.header("⚙️ Settings")
-
-    new_k = st.slider(
-        "Retrieved chunks (k)",
-        min_value=1,
-        max_value=8,
-        value=st.session_state.k_value,
-        help="Maior valor traz mais contexto, mas também pode trazer mais ruído."
-    )
-
-    new_temp = st.slider(
-        "Model temperature",
-        min_value=0.0,
-        max_value=1.0,
-        value=st.session_state.temperature_value,
-        step=0.1,
-        help="Menor = mais factual. Maior = mais criativo."
-    )
-
-    if new_k != st.session_state.k_value or new_temp != st.session_state.temperature_value:
-        st.session_state.k_value = new_k
-        st.session_state.temperature_value = new_temp
-        build_chain()
-        st.success("Settings updated.")
-
-    if st.button("🗑️ Clear conversation", use_container_width=True):
+    st.header("⚙️ Paramètres")
+    show_route = st.toggle("Afficher la source de réponse", value=True)
+    if st.button("🗑️ Effacer la conversation"):
         st.session_state.messages = []
         st.rerun()
-
-    st.divider()
-
-    st.markdown("<div class='example-title'>💡 Example questions</div>", unsafe_allow_html=True)
-
-    example_questions = [
-        "What is deep learning?",
-        "What is NLP?",
-        "Explain stationarity in time series.",
-        "What is the difference between interpretability and explainability?",
-        "What are the advantages of random forests?"
-    ]
-
-    for q in example_questions:
-        if st.button(q, use_container_width=True):
-            st.session_state.pending_question = q
-            st.rerun()
-
-    st.divider()
-    st.caption("Built with Streamlit + Chroma + LangChain + Gemini")
-
-
-# -----------------------------
-# Header
-# -----------------------------
-st.markdown('<div class="main-title">🎓 Academic Assistant</div>', unsafe_allow_html=True)
-st.markdown(
-    '<div class="subtitle">Ask questions about your course documents and get grounded answers with sources.</div>',
-    unsafe_allow_html=True
-)
-
-chunk_count = get_chunk_count()
-
-col1, col2, col3 = st.columns(3)
-col1.metric("Indexed chunks", str(chunk_count))
-col2.metric("Retriever k", str(st.session_state.k_value))
-col3.metric("Temperature", str(st.session_state.temperature_value))
-
-
-# -----------------------------
-# Empty state
-# -----------------------------
-if not st.session_state.messages:
+    st.markdown("---")
     st.markdown(
-        """
-        <div class="welcome-box">
-            <strong>Welcome 👋</strong><br><br>
-            Ask a question about your PDFs, lecture slides, or class materials.<br><br>
-            You can try:
-            <ul>
-                <li><strong>What is deep learning?</strong></li>
-                <li><strong>Summarize the NLP lecture</strong></li>
-                <li><strong>Explain DBSCAN simply</strong></li>
-                <li><strong>What is cross-validation?</strong></li>
-            </ul>
-        </div>
-        """,
-        unsafe_allow_html=True
+        "**Sources possibles :**\n"
+        "- 📚 **Corpus** – documents du cours\n"
+        "- 🌐 **Web** – DuckDuckGo\n"
+        "- 💬 **Chat** – conversation libre"
     )
+    st.markdown("---")
+    st.markdown(f"🤖 Modèle : `{GEMINI_MODEL}`")
 
+# ── Chat history display ──────────────────────────────────────────────────────
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.markdown(msg["content"])
+        if msg.get("sources"):
+            with st.expander("📎 Sources"):
+                render_sources(msg["sources"])
+        if show_route and msg.get("route"):
+            st.caption(f"Source : {ICONS.get(msg['route'], msg['route'])}")
 
-# -----------------------------
-# Chat history
-# -----------------------------
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+# ── Chat input ────────────────────────────────────────────────────────────────
+if prompt := st.chat_input("Pose ta question ici…"):
+    prompt = prompt.strip()
+    if not prompt:
+        st.stop()
 
-        if message["role"] == "assistant" and message.get("sources"):
-            with st.expander("📚 Sources", expanded=False):
-                seen = set()
-                for source in message["sources"]:
-                    key = (source["source"], source["page"])
-                    if key not in seen:
-                        seen.add(key)
-                        st.markdown(
-                            f"<span class='small-muted'>• {source['source']} — page {source['page']}</span>",
-                            unsafe_allow_html=True
-                        )
+    # Afficher message utilisateur
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.chat_message("user"):
+        st.markdown(prompt)
 
+    # Construire l'historique
+    history_text = build_history_text(st.session_state.messages[:-1])
 
-# -----------------------------
-# Chat input
-# -----------------------------
-prompt = st.chat_input("Ask a question about your classes...")
+    # Générer la réponse
+    with st.chat_message("assistant"):
+        with st.spinner("Recherche en cours…"):
+            answer, route, sources = route_and_answer(prompt, history_text)
 
-if "pending_question" in st.session_state:
-    prompt = st.session_state.pending_question
-    del st.session_state.pending_question
+        st.markdown(answer)
 
-if prompt and prompt.strip():
-    ask_question(prompt)
+        if sources:
+            with st.expander("📎 Sources"):
+                render_sources(sources)
+
+        if show_route:
+            st.caption(f"Source : {ICONS.get(route, route)}")
+
+    # Stocker la réponse
+    st.session_state.messages.append({
+        "role": "assistant",
+        "content": answer,
+        "route": route,
+        "sources": sources,
+    })
